@@ -984,6 +984,43 @@
       gap: 12px;
       padding: 10px 0;
     }
+    /* Fix iOS Safari date & time picker overflow, overlap, and pill corners */
+input[type="date"],
+input[type="time"] {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  height: 46px !important;
+  padding: 0 14px !important;
+  margin: 0 !important;
+  border-radius: 12px !important;
+  font-size: 16px;
+  line-height: 44px;
+  text-align: left;
+  overflow: hidden;
+}
+
+/* Align internal iOS date/time text neatly inside the box */
+input[type="date"]::-webkit-date-and-time-value,
+input[type="time"]::-webkit-date-and-time-value {
+  text-align: left;
+  margin: 0;
+  padding: 0;
+  min-height: 1.2em;
+}
+
+/* Allow grid/flex wrappers around date & time inputs to shrink cleanly */
+div:has(> input[type="date"]),
+div:has(> input[type="time"]),
+label:has(> input[type="date"]),
+label:has(> input[type="time"]) {
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
   </style>
 </head>
 <body>
