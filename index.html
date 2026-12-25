@@ -7,34 +7,35 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="ShiftPay" />
   <meta name="theme-color" content="#030406" />
-  <!-- Inline SVG Data-URI Apple Touch Icon (White 8-petal rosette on misty steel-blue) -->
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3CradialGradient id='g' cx='50%25' cy='45%25' r='70%25'%3E%3Cstop offset='0%25' stop-color='%23b5d3e3'/%3E%3Cstop offset='55%25' stop-color='%236f96ad'/%3E%3Cstop offset='100%25' stop-color='%2313222e'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='40' fill='url(%23g)'/%3E%3Cg transform='translate(90,90)' fill='%23ffffff'%3E%3Ccircle cx='0' cy='-22' r='16'/%3E%3Ccircle cx='15.5' cy='-15.5' r='16'/%3E%3Ccircle cx='22' cy='0' r='16'/%3E%3Ccircle cx='15.5' cy='15.5' r='16'/%3E%3Ccircle cx='0' cy='22' r='16'/%3E%3Ccircle cx='-15.5' cy='15.5' r='16'/%3E%3Ccircle cx='-22' cy='0' r='16'/%3E%3Ccircle cx='-15.5' cy='-15.5' r='16'/%3E%3Ccircle cx='0' cy='0' r='13' fill='%237fa6bd'/%3E%3C/g%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3CradialGradient id='g' cx='50%25' cy='45%25' r='70%25'%3E%3Cstop offset='0%25' stop-color='%23b5d3e3'/%3E%3Cstop offset='55%25' stop-color='%234d728b'/%3E%3Cstop offset='100%25' stop-color='%230d151d'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='40' fill='url(%23g)'/%3E%3Cg transform='translate(90,90)' fill='%23ffffff'%3E%3Ccircle cx='0' cy='-22' r='16'/%3E%3Ccircle cx='15.5' cy='-15.5' r='16'/%3E%3Ccircle cx='22' cy='0' r='16'/%3E%3Ccircle cx='15.5' cy='15.5' r='16'/%3E%3Ccircle cx='0' cy='22' r='16'/%3E%3Ccircle cx='-15.5' cy='15.5' r='16'/%3E%3Ccircle cx='-22' cy='0' r='16'/%3E%3Ccircle cx='-15.5' cy='-15.5' r='16'/%3E%3Ccircle cx='0' cy='0' r='13' fill='%234d728b'/%3E%3C/g%3E%3C/svg%3E" />
   <title>ShiftPay</title>
 
   <!-- Google Fonts: Instrument Serif & Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
 
   <style>
     /* ============================================================
-       DESIGN TOKENS & RESET
+       DESIGN TOKENS & ATMOSPHERIC BASE
        ============================================================ */
     :root {
       --bg-obsidian: #030406;
-      --bg-surface: #0b0e13;
-      --glass-border: rgba(255, 255, 255, 0.14);
-      --pill-border: rgba(255, 255, 255, 0.42);
-      --text-primary: #f6f9fb;
-      --text-muted: rgba(213, 226, 234, 0.72);
-      --text-dim: rgba(213, 226, 234, 0.46);
-      --steel-blue: #7fa6bd;
-      --cerulean-fog: #a5c7d8;
-      --sea-glass: #7c9e9b;
-      --midnight-slate: #13222e;
-      --pearl-glow: rgba(218, 236, 246, 0.72);
+      --bg-surface: #0b0f15;
+      --border-hairline: rgba(255, 255, 255, 0.12);
+      --border-pill: rgba(255, 255, 255, 0.28);
+      --text-primary: #f5f8fb;
+      --text-muted: rgba(213, 226, 236, 0.72);
+      --text-dim: rgba(213, 226, 236, 0.48);
+      --steel: #4d728b;
+      --steel-light: #7ba4c0;
+      --cerulean: #a8c9de;
+      --slate: #1e2b38;
+      --sage: #43685f;
+      --sage-light: #78ae9e;
       --cut-tint: #f2a2a8;
-      --font-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+      --cut-bg: rgba(186, 56, 72, 0.22);
+      --font-serif: 'Instrument Serif', Georgia, serif;
       --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
     }
 
@@ -51,103 +52,91 @@
       font-family: var(--font-sans);
       color-scheme: dark;
       -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
     }
 
     body {
       min-height: 100dvh;
       width: 100%;
       overflow-x: hidden;
-      background:
-        radial-gradient(ellipse 90% 70% at 18% 12%, rgba(165, 199, 216, 0.42), transparent 62%),
-        radial-gradient(ellipse 80% 70% at 84% 88%, rgba(127, 166, 189, 0.34), transparent 60%),
-        linear-gradient(155deg, #98b8ca 0%, #5c7d92 48%, #223544 100%);
+      background: var(--bg-obsidian);
       display: flex;
       justify-content: center;
-      align-items: flex-start;
+      position: relative;
     }
 
-    /* Centered Mobile-First Phone Stage on Desktop */
+    /* Ambient blurred radial glow drift behind the app */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .ambient-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(95px);
+      opacity: 0.28;
+    }
+    .orb-1 {
+      width: 340px; height: 340px;
+      top: -90px; left: -60px;
+      background: #4D728B;
+      animation: driftA 20s ease-in-out infinite;
+    }
+    .orb-2 {
+      width: 300px; height: 300px;
+      top: 38%; right: -80px;
+      background: #1E2B38;
+      animation: driftB 24s ease-in-out infinite;
+    }
+    .orb-3 {
+      width: 320px; height: 320px;
+      bottom: -80px; left: 10%;
+      background: #43685F;
+      animation: driftA 26s ease-in-out infinite reverse;
+    }
+    @keyframes driftA {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(22px, 16px) scale(1.08); }
+    }
+    @keyframes driftB {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(-20px, -18px) scale(1.06); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .orb-1, .orb-2, .orb-3 { animation: none; }
+    }
+
+    /* Delicate SVG film-grain overlay */
+    .film-grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 180px 180px;
+    }
+
     .app-shell {
       position: relative;
+      z-index: 2;
       width: 100%;
       max-width: 440px;
       min-height: 100dvh;
-      background: var(--bg-obsidian);
-      box-shadow: 0 32px 90px rgba(3, 8, 14, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.08);
-      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
     }
 
-    @media (max-width: 480px) {
-      body {
-        background: var(--bg-obsidian);
-      }
-      .app-shell {
-        max-width: 100%;
-        box-shadow: none;
-      }
-    }
-
-    /* Subtle Film-Grain Noise Overlay (inline SVG data URI) */
-    .grain-layer {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      opacity: 0.11;
-      mix-blend-mode: overlay;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-      background-size: 180px 180px;
-      z-index: 2;
-    }
-
-    .tabular {
-      font-variant-numeric: tabular-nums;
-    }
-
-    .serif {
-      font-family: var(--font-serif);
-      font-weight: 400;
-    }
-
-    /* Hide scrollbars cleanly */
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
+    .tabular { font-variant-numeric: tabular-nums; }
+    .serif { font-family: var(--font-serif); font-weight: 400; }
+    .hidden { display: none !important; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
     /* ============================================================
-       AMBIENT BLOB ANIMATIONS (respects reduced motion)
-       ============================================================ */
-    @keyframes driftSlow {
-      0%, 100% { transform: translate(0, 0) scale(1); }
-      50% { transform: translate(12px, -10px) scale(1.06); }
-    }
-    @keyframes driftReverse {
-      0%, 100% { transform: translate(0, 0) scale(1); }
-      50% { transform: translate(-10px, 12px) scale(1.05); }
-    }
-    .blob {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(38px);
-      pointer-events: none;
-      z-index: 1;
-    }
-    .blob-a {
-      animation: driftSlow 14s ease-in-out infinite;
-    }
-    .blob-b {
-      animation: driftReverse 18s ease-in-out infinite;
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .blob-a, .blob-b { animation: none; }
-    }
-
-    /* ============================================================
-       HEADER
+       HEADER & SYNC STATUS PILL
        ============================================================ */
     .top-header {
       position: sticky;
@@ -156,20 +145,17 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: calc(14px + env(safe-area-inset-top)) 20px 12px;
+      padding: calc(12px + env(safe-area-inset-top)) 18px 10px;
       background: rgba(3, 4, 6, 0.72);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
     }
-
     .brand {
       display: flex;
       align-items: center;
-      gap: 9px;
-      color: var(--text-primary);
+      gap: 8px;
     }
-
     .brand-wordmark {
       font-size: 12px;
       font-weight: 600;
@@ -177,145 +163,216 @@
       text-transform: uppercase;
       color: rgba(255, 255, 255, 0.94);
     }
-
-    .rate-pill {
+    .sync-pill {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 6px 12px;
+      padding: 6px 11px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.34);
-      background: rgba(255, 255, 255, 0.07);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-muted);
       font-size: 11px;
       font-weight: 500;
-      letter-spacing: 0.04em;
       cursor: pointer;
-      transition: transform 0.16s ease, background 0.16s ease;
+      transition: background 0.15s ease, transform 0.15s ease;
     }
-    .rate-pill:active {
-      transform: scale(0.95);
-      background: rgba(255, 255, 255, 0.14);
+    .sync-pill:active { transform: scale(0.95); }
+    .sync-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #78ae9e;
+      flex-shrink: 0;
     }
+    .sync-dot.saving { background: #e8c97a; }
+    .sync-dot.offline { background: #f2a2a8; }
+    .sync-dot.local { background: #7ba4c0; }
 
     /* ============================================================
-       SCROLLABLE MAIN CONTENT
+       MAIN CONTENT & VIEWS
        ============================================================ */
     .main-content {
-      padding: 12px 18px calc(116px + env(safe-area-inset-bottom));
+      padding: 12px 16px calc(112px + env(safe-area-inset-bottom));
+      flex: 1;
     }
-
     .view {
       display: none;
-      animation: viewFade 0.26s ease;
+      animation: viewIn 0.24s ease;
     }
-    .view.active {
-      display: block;
-    }
-    @keyframes viewFade {
+    .view.active { display: block; }
+    @keyframes viewIn {
       from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* ============================================================
-       SIGNATURE PILL BADGES & BUTTONS
-       ============================================================ */
-    .card-pill {
+    /* Glass Atmospheric Cards */
+    .glass-card {
+      position: relative;
+      border-radius: 28px;
+      border: 1px solid var(--border-hairline);
+      background: linear-gradient(155deg, rgba(26, 39, 51, 0.68) 0%, rgba(10, 14, 19, 0.86) 100%);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+    }
+    .theme-steel {
+      background: radial-gradient(circle at 82% 14%, rgba(123, 164, 192, 0.34), transparent 56%),
+                  linear-gradient(155deg, rgba(26, 48, 66, 0.88) 0%, rgba(11, 17, 24, 0.94) 100%);
+    }
+    .theme-sage {
+      background: radial-gradient(circle at 80% 18%, rgba(120, 174, 158, 0.30), transparent 55%),
+                  linear-gradient(155deg, rgba(23, 45, 42, 0.88) 0%, rgba(10, 16, 16, 0.94) 100%);
+    }
+    .theme-slate {
+      background: radial-gradient(circle at 20% 15%, rgba(108, 134, 160, 0.28), transparent 58%),
+                  linear-gradient(155deg, rgba(22, 30, 41, 0.9) 0%, rgba(9, 12, 17, 0.95) 100%);
+    }
+
+    .card-eyebrow {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+    .pill-badge {
       display: inline-flex;
       align-items: center;
-      padding: 5px 10px;
+      padding: 4px 9px;
       border-radius: 999px;
-      border: 1px solid var(--pill-border);
+      border: 1px solid rgba(255, 255, 255, 0.26);
       background: rgba(255, 255, 255, 0.08);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
       font-size: 9.5px;
       font-weight: 500;
-      letter-spacing: 0.11em;
+      letter-spacing: 0.09em;
       text-transform: uppercase;
       color: #ffffff;
       white-space: nowrap;
     }
-    .card-pill.cut {
-      border-color: rgba(242, 162, 168, 0.65);
-      background: rgba(180, 52, 68, 0.22);
-      color: #ffd9dc;
+    .pill-badge.cut {
+      border-color: rgba(242, 162, 168, 0.55);
+      background: var(--cut-bg);
+      color: #ffdce0;
     }
-    .card-pill.gig {
-      border-color: rgba(185, 224, 218, 0.58);
-      background: rgba(124, 158, 155, 0.24);
-      color: #e4f7f4;
+    .pill-badge.gig {
+      border-color: rgba(120, 174, 158, 0.55);
+      background: rgba(67, 104, 95, 0.36);
+      color: #dcf4ed;
+    }
+    .pill-badge.up {
+      border-color: rgba(120, 174, 158, 0.55);
+      background: rgba(67, 104, 95, 0.32);
+      color: #cdeee4;
     }
 
-    .btn-glass {
-      width: 100%;
-      height: 50px;
-      border-radius: 18px;
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      background: linear-gradient(120deg, #87b0c8 0%, #4d7289 52%, #2b4559 100%);
+    /* Circular Eye / Privacy Toggle */
+    .eye-btn {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.09);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       color: #ffffff;
-      font-family: var(--font-sans);
-      font-size: 14px;
-      font-weight: 500;
-      letter-spacing: 0.01em;
-      cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      box-shadow: 0 12px 28px rgba(43, 69, 89, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.28);
-      transition: transform 0.16s ease, filter 0.16s ease;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease;
     }
-    .btn-glass:active {
-      transform: scale(0.98);
-      filter: brightness(1.08);
-    }
+    .eye-btn:active { transform: scale(0.92); background: rgba(255, 255, 255, 0.18); }
 
-    .btn-white {
+    /* Buttons */
+    .btn-primary {
       width: 100%;
       height: 48px;
       border-radius: 999px;
       border: none;
       background: #ffffff;
-      color: #090b0f;
+      color: #06090e;
       font-family: var(--font-sans);
       font-size: 14px;
       font-weight: 600;
-      letter-spacing: -0.01em;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      box-shadow: 0 8px 24px rgba(255, 255, 255, 0.14);
-      transition: transform 0.16s ease, opacity 0.16s ease;
+      transition: transform 0.15s ease, opacity 0.15s ease;
     }
-    .btn-white:active {
-      transform: scale(0.97);
-      opacity: 0.92;
-    }
+    .btn-primary:active { transform: scale(0.97); opacity: 0.9; }
 
-    /* ============================================================
-       MONTH PILLS BAR
-       ============================================================ */
-    .month-bar {
+    .btn-glass {
+      width: 100%;
+      height: 46px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: linear-gradient(125deg, rgba(77, 114, 139, 0.56), rgba(30, 43, 56, 0.72));
+      color: #ffffff;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .btn-glass:active { transform: scale(0.97); filter: brightness(1.1); }
+
+    .btn-subtle {
+      height: 42px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn-subtle:active { transform: scale(0.96); }
+
+    /* Month Nav & Pills */
+    .month-nav {
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 8px;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
+    }
+    .month-arrow {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
     }
     .month-pills {
       display: flex;
-      align-items: center;
       gap: 6px;
       overflow-x: auto;
-      flex: 1;
       padding: 2px 0;
+      flex: 1;
+      justify-content: center;
     }
     .month-pill {
-      padding: 7px 15px;
+      padding: 6px 14px;
       border-radius: 999px;
       border: 1px solid rgba(255, 255, 255, 0.12);
       background: rgba(255, 255, 255, 0.04);
@@ -324,501 +381,367 @@
       font-weight: 500;
       cursor: pointer;
       white-space: nowrap;
-      transition: all 0.18s ease;
+      transition: all 0.16s ease;
     }
     .month-pill.active {
-      background: rgba(255, 255, 255, 0.94);
-      color: #05070a;
+      background: #ffffff;
+      color: #05080c;
       border-color: #ffffff;
       font-weight: 600;
     }
-    .month-picker-btn {
-      position: relative;
-      width: 34px;
-      height: 34px;
-      flex-shrink: 0;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--text-muted);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-    }
-    .month-picker-btn input[type="month"] {
-      position: absolute;
-      inset: 0;
-      opacity: 0;
-      width: 100%;
-      height: 100%;
-      cursor: pointer;
-    }
 
-    /* ============================================================
-       HERO ATMOSPHERIC CARD
-       ============================================================ */
-    .hero-card {
-      position: relative;
-      border-radius: 30px;
-      min-height: 292px;
-      padding: 20px 22px 24px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.6);
-    }
-    /* Tailored misty hue palettes per month */
-    .theme-cerulean {
-      background: linear-gradient(160deg, #1b3040 0%, #4d7289 48%, #90b4c8 100%);
-    }
-    .theme-midnight {
-      background: linear-gradient(155deg, #0d1620 0%, #243b4f 46%, #6e94ab 100%);
-    }
-    .theme-sage {
-      background: linear-gradient(160deg, #182a2a 0%, #466967 48%, #8fb1ad 100%);
-    }
-    .theme-dusk {
-      background: linear-gradient(160deg, #1d202d 0%, #465066 50%, #8e9fb5 100%);
-    }
-
-    .hero-scrim {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(6, 12, 18, 0.24) 0%, rgba(6, 12, 18, 0.1) 42%, rgba(5, 9, 14, 0.72) 100%);
-      pointer-events: none;
-      z-index: 3;
-    }
-
-    .card-top, .card-bottom {
-      position: relative;
-      z-index: 4;
-    }
-    .card-top {
+    /* Hero Card Inner */
+    .hero-pad { padding: 20px 20px 18px; }
+    .hero-value-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
+      margin-top: 10px;
     }
-    .card-meta {
-      font-size: 11px;
-      font-weight: 400;
-      color: var(--text-muted);
-      letter-spacing: 0.02em;
-      white-space: nowrap;
-    }
-
     .hero-amount {
       font-family: var(--font-serif);
-      font-size: clamp(46px, 13.5vw, 60px);
+      font-size: clamp(44px, 12.5vw, 56px);
       line-height: 0.96;
       letter-spacing: -0.02em;
       color: #ffffff;
-      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.28);
     }
-    .hero-cents {
-      font-size: 0.56em;
-      opacity: 0.82;
-      margin-left: 2px;
-    }
-    .hero-subtitle {
-      margin-top: 8px;
+    .hero-sub {
+      margin-top: 6px;
       font-size: 12.5px;
-      font-weight: 400;
-      color: rgba(236, 244, 249, 0.86);
-      letter-spacing: 0.01em;
+      color: var(--text-muted);
     }
-
-    /* ============================================================
-       SPARKLE INSIGHT CALLOUT (PURE OBSIDIAN)
-       ============================================================ */
-    .sparkle-block {
-      padding: 26px 12px 20px;
+    .stat-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 18px;
+      padding: 12px 10px;
+      border-radius: 18px;
+      background: rgba(3, 4, 6, 0.34);
+      border: 1px solid rgba(255, 255, 255, 0.1);
       text-align: center;
     }
-    .sparkle-orb {
-      width: 44px;
-      height: 44px;
-      margin: 0 auto 10px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: radial-gradient(circle, rgba(165, 199, 216, 0.26) 0%, rgba(127, 166, 189, 0.08) 55%, transparent 75%);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow: 0 0 28px rgba(127, 166, 189, 0.28);
+    .stat-val {
+      font-size: 14px;
+      font-weight: 600;
+      color: #ffffff;
+      margin-top: 2px;
     }
-    .sparkle-eyebrow {
-      font-size: 11px;
-      font-weight: 400;
-      color: var(--text-dim);
-      letter-spacing: 0.04em;
-      margin-bottom: 6px;
-    }
-    .sparkle-text {
-      font-family: var(--font-sans);
-      font-size: 17px;
-      line-height: 1.38;
-      font-weight: 400;
-      color: #f3f7fa;
-      max-width: 320px;
-      margin: 0 auto 18px;
-      letter-spacing: -0.01em;
-    }
-    .sparkle-text em {
-      font-family: var(--font-serif);
-      font-style: italic;
-      font-size: 1.18em;
-      color: var(--cerulean-fog);
-    }
-
-    /* ============================================================
-       SHIFT CARDS FEED
-       ============================================================ */
-    .feed-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin: 22px 2px 12px;
-      gap: 8px;
-    }
-    .feed-title {
-      font-size: 12px;
-      font-weight: 500;
-      letter-spacing: 0.12em;
+    .stat-lbl {
+      font-size: 10px;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
       color: var(--text-dim);
     }
-    .feed-controls {
+
+    /* Section Header */
+    .section-row {
       display: flex;
       align-items: center;
-      gap: 6px;
+      justify-content: space-between;
+      margin: 20px 4px 10px;
+      gap: 8px;
+    }
+    .section-label {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-dim);
     }
     .mini-chip {
       padding: 5px 10px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.13);
       background: rgba(255, 255, 255, 0.04);
       color: var(--text-muted);
       font-size: 11px;
       font-weight: 500;
       cursor: pointer;
-      transition: all 0.15s ease;
     }
     .mini-chip.active {
-      background: rgba(255, 255, 255, 0.15);
+      background: rgba(255, 255, 255, 0.16);
       border-color: rgba(255, 255, 255, 0.34);
       color: #ffffff;
     }
 
-    .shift-list {
+    /* Shift List Cards */
+    .stack-list {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
     }
-
-    .shift-card {
-      position: relative;
-      border-radius: 24px;
-      padding: 16px 18px 17px;
-      overflow: hidden;
+    .shift-item {
+      border-radius: 22px;
+      padding: 14px 16px;
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      background: linear-gradient(155deg, rgba(22, 31, 41, 0.72), rgba(9, 13, 18, 0.88));
       cursor: pointer;
-      border: 1px solid rgba(255, 255, 255, 0.13);
-      background: linear-gradient(155deg, rgba(24, 34, 44, 0.88) 0%, rgba(12, 16, 22, 0.94) 100%);
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-      transition: transform 0.16s ease, border-color 0.16s ease;
+      transition: transform 0.14s ease, border-color 0.14s ease;
     }
-    .shift-card::before {
-      content: '';
-      position: absolute;
-      top: -36px;
-      right: -24px;
-      width: 140px;
-      height: 110px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(165, 199, 216, 0.2), transparent 70%);
-      pointer-events: none;
+    .shift-item.is-gig {
+      border-color: rgba(120, 174, 158, 0.28);
+      background: linear-gradient(155deg, rgba(24, 44, 40, 0.72), rgba(9, 15, 15, 0.88));
     }
-    .shift-card.is-gig {
-      background: linear-gradient(155deg, rgba(28, 48, 48, 0.88) 0%, rgba(12, 19, 20, 0.94) 100%);
-      border-color: rgba(154, 196, 192, 0.24);
+    .shift-item.is-cut { border-color: rgba(242, 162, 168, 0.28); }
+    .shift-item:active { transform: scale(0.985); }
+    .shift-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
     }
-    .shift-card.is-gig::before {
-      background: radial-gradient(circle, rgba(124, 158, 155, 0.28), transparent 70%);
-    }
-    .shift-card.is-cut {
-      border-color: rgba(242, 162, 168, 0.28);
-    }
-    .shift-card:active {
-      transform: scale(0.985);
-    }
-
-    .shift-main {
-      position: relative;
-      z-index: 2;
+    .shift-body {
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
       gap: 12px;
-      margin-top: 14px;
-    }
-    .shift-left {
-      min-width: 0;
     }
     .shift-title {
       font-family: var(--font-serif);
-      font-size: 26px;
-      line-height: 1.08;
-      color: #ffffff;
-      letter-spacing: -0.01em;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-    .shift-sub {
-      margin-top: 5px;
-      font-size: 11.5px;
-      color: var(--text-muted);
-      line-height: 1.35;
-    }
-    .shift-note {
-      margin-top: 4px;
-      font-size: 11px;
-      color: var(--text-dim);
-      font-style: italic;
-    }
-    .shift-amount {
-      font-family: var(--font-serif);
-      font-size: 27px;
-      line-height: 1;
-      color: #ffffff;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .empty-card {
-      border-radius: 26px;
-      border: 1px dashed rgba(255, 255, 255, 0.18);
-      background: rgba(255, 255, 255, 0.025);
-      padding: 40px 24px;
-      text-align: center;
-    }
-
-    /* ============================================================
-       ARCHIVE VIEW (SCREEN 3 STORY CAROUSEL + FROSTED EXPORT CARD)
-       ============================================================ */
-    .view-header {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      margin: 6px 2px 16px;
-    }
-    .view-title {
-      font-family: var(--font-serif);
-      font-size: 36px;
-      line-height: 1;
-      color: #ffffff;
-    }
-
-    .story-carousel {
-      display: flex;
-      gap: 12px;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      padding: 2px 2px 8px;
-      margin: 0 -2px;
-    }
-    .story-card {
-      position: relative;
-      flex: 0 0 132px;
-      height: 184px;
-      border-radius: 22px;
-      padding: 12px 12px 14px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      scroll-snap-align: start;
-      cursor: pointer;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      transition: transform 0.16s ease;
-    }
-    .story-card:active {
-      transform: scale(0.96);
-    }
-    .story-title {
-      font-family: var(--font-serif);
-      font-size: 22px;
+      font-size: 24px;
       line-height: 1.05;
       color: #ffffff;
     }
-    .story-meta {
-      font-size: 10.5px;
-      color: rgba(235, 244, 249, 0.85);
-      margin-top: 3px;
-    }
-    .story-amt {
-      font-size: 13px;
-      font-weight: 600;
-      color: #ffffff;
-      margin-top: 6px;
-    }
-
-    /* Frosted Export Card (modeled on "Making a Memory") */
-    .export-card {
-      position: relative;
-      border-radius: 28px;
-      padding: 18px;
-      overflow: hidden;
-      background: linear-gradient(145deg, rgba(135, 176, 200, 0.34) 0%, rgba(43, 69, 89, 0.42) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
-      margin-top: 6px;
-    }
-    .export-top {
-      display: flex;
-      gap: 14px;
-      align-items: center;
-      margin-bottom: 16px;
-    }
-    .export-swatch {
-      width: 82px;
-      height: 82px;
-      border-radius: 18px;
-      flex-shrink: 0;
-      position: relative;
-      overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      background: linear-gradient(145deg, #102436 0%, #4e7a96 55%, #b5d4e6 100%);
-    }
-    .export-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 4px;
-      margin: 6px 0 8px;
-    }
-    .export-chip {
-      padding: 2px 7px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      font-size: 9px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.9);
-    }
-
-    .breakdown-list {
-      margin-top: 22px;
-      padding: 0 4px;
-    }
-    .breakdown-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 13px 0;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      font-size: 13px;
-    }
-    .breakdown-row:last-child {
-      border-bottom: none;
-    }
-    .bar-chart {
-      margin-top: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .bar-row {
-      display: grid;
-      grid-template-columns: 42px 1fr 78px;
-      align-items: center;
-      gap: 10px;
+    .shift-sub {
       font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 4px;
     }
-    .bar-track {
-      height: 8px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.07);
-      overflow: hidden;
-    }
-    .bar-fill {
-      height: 100%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #4f748c, #a5c7d8);
-      transition: width 0.4s ease;
+    .shift-amt {
+      font-family: var(--font-serif);
+      font-size: 25px;
+      line-height: 1;
+      color: #ffffff;
+      white-space: nowrap;
     }
 
     /* ============================================================
-       CUTS VIEW (SIMULATOR + AFFECTED LEDGER)
+       TRENDS TAB SPECIFIC
        ============================================================ */
-    .sim-card {
-      border-radius: 26px;
-      padding: 18px;
-      background: linear-gradient(160deg, rgba(22, 32, 42, 0.9) 0%, rgba(11, 15, 20, 0.96) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      margin-top: 18px;
-    }
-    .sim-grid {
+    .range-pills {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin: 14px 0;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 4px;
+      padding: 4px;
+      border-radius: 999px;
+      background: rgba(3, 4, 6, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      margin-bottom: 14px;
     }
-    .sim-output {
-      border-radius: 18px;
-      padding: 14px 16px;
-      background: rgba(255, 255, 255, 0.045);
+    .range-pill {
+      height: 32px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .range-pill.active {
+      background: #ffffff;
+      color: #05080c;
+      font-weight: 600;
+    }
+
+    .trend-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .card-pad { padding: 18px 18px 16px; }
+
+    /* Stacked Bar Chart */
+    .chart-stage {
+      height: 162px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 16px 4px 4px;
+    }
+    .chart-col {
+      flex: 1;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 7px;
+      cursor: pointer;
+      min-width: 0;
+    }
+    .chart-bar-wrap {
+      width: 100%;
+      max-width: 34px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: stretch;
+      border-radius: 10px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.04);
+      padding: 0;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .chart-col.selected .chart-bar-wrap {
+      box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.7);
+      transform: translateY(-2px);
+    }
+    .bar-seg-flat { background: var(--sage-light); width: 100%; transition: height 0.35s ease; }
+    .bar-seg-hourly { background: var(--steel-light); width: 100%; transition: height 0.35s ease; }
+    .chart-lbl {
+      font-size: 10px;
+      color: var(--text-dim);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+    .chart-col.selected .chart-lbl { color: #ffffff; font-weight: 600; }
+    .chart-tooltip {
+      margin-top: 10px;
+      padding: 11px 13px;
+      border-radius: 16px;
+      background: rgba(3, 4, 6, 0.45);
       border: 1px solid rgba(255, 255, 255, 0.1);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 14px;
+      font-size: 11.5px;
     }
 
+    /* Mix Bar */
+    .mix-bar {
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      display: flex;
+      overflow: hidden;
+      margin: 12px 0 10px;
+    }
+    .mix-hourly { background: var(--steel-light); height: 100%; transition: width 0.35s ease; }
+    .mix-flat { background: var(--sage-light); height: 100%; transition: width 0.35s ease; }
+
+    /* 2x2 Records Grid */
+    .records-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .record-tile {
+      border-radius: 22px;
+      padding: 14px 14px 13px;
+      border: 1px solid var(--border-hairline);
+      background: linear-gradient(155deg, rgba(24, 34, 45, 0.72), rgba(9, 13, 18, 0.88));
+    }
+    .record-val {
+      font-family: var(--font-serif);
+      font-size: 25px;
+      line-height: 1.05;
+      color: #ffffff;
+      margin-top: 8px;
+    }
+    .record-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 4px;
+      line-height: 1.3;
+    }
+
+    /* Goal Ring */
+    .goal-layout {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-top: 10px;
+    }
+    .ring-wrap {
+      position: relative;
+      width: 96px;
+      height: 96px;
+      flex-shrink: 0;
+    }
+    .ring-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Weekday mini bars */
+    .weekday-bars {
+      height: 82px;
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      align-items: end;
+      margin-top: 12px;
+    }
+    .wd-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      height: 100%;
+      justify-content: flex-end;
+    }
+    .wd-bar {
+      width: 100%;
+      max-width: 24px;
+      border-radius: 7px 7px 4px 4px;
+      background: rgba(123, 164, 192, 0.38);
+      min-height: 4px;
+      transition: height 0.3s ease;
+    }
+    .wd-bar.peak { background: var(--cerulean); }
+
     /* ============================================================
-       FLOATING BOTTOM DOCK & ALWAYS-VISIBLE + ADD SHIFT BUTTON
+       FLOATING BOTTOM DOCK + PURE WHITE + FAB
        ============================================================ */
-    .floating-dock {
+    .dock-bar {
       position: fixed;
       bottom: calc(14px + env(safe-area-inset-bottom));
       left: 50%;
       transform: translateX(-50%);
       z-index: 60;
-      width: calc(100% - 28px);
-      max-width: 412px;
+      width: calc(100% - 24px);
+      max-width: 416px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .dock-pill {
+      flex: 1;
+      min-width: 0;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      padding: 6px 6px 6px 8px;
+      padding: 5px 6px;
       border-radius: 999px;
-      background: rgba(14, 17, 21, 0.86);
+      background: rgba(13, 17, 22, 0.88);
       backdrop-filter: blur(24px);
       -webkit-backdrop-filter: blur(24px);
-      border: 1px solid rgba(255, 255, 255, 0.13);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 20px 46px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.1);
     }
-
-    .dock-tabs {
-      display: flex;
-      align-items: center;
-      gap: 2px;
-      flex: 1;
-      min-width: 0;
-    }
-
-    .dock-btn {
+    .dock-tab {
       height: 44px;
-      padding: 0 12px;
+      min-width: 44px;
+      padding: 0 10px;
       border-radius: 999px;
       border: none;
       background: transparent;
-      color: rgba(213, 226, 234, 0.62);
+      color: rgba(213, 226, 236, 0.62);
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -827,51 +750,74 @@
       font-size: 12px;
       font-weight: 500;
       cursor: pointer;
-      transition: all 0.2s ease;
       white-space: nowrap;
+      transition: all 0.2s ease;
     }
-    .dock-btn .dock-label {
-      display: none;
-    }
-    .dock-btn.active {
-      background: rgba(255, 255, 255, 0.12);
+    .dock-tab .tab-lbl { display: none; }
+    .dock-tab.active {
+      background: rgba(255, 255, 255, 0.14);
       color: #ffffff;
-      padding: 0 15px;
+      padding: 0 14px;
     }
-    .dock-btn.active .dock-label {
-      display: inline;
-    }
-    .dock-btn:active {
-      transform: scale(0.94);
-    }
+    .dock-tab.active .tab-lbl { display: inline; }
+    .dock-tab:active { transform: scale(0.94); }
 
-    .fab-add {
-      width: 46px;
-      height: 46px;
+    .fab-plus {
+      width: 50px;
+      height: 50px;
       flex-shrink: 0;
       border-radius: 50%;
       border: none;
       background: #ffffff;
-      color: #05070a;
+      color: #05080c;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      box-shadow: 0 0 24px rgba(255, 255, 255, 0.28), 0 6px 16px rgba(0, 0, 0, 0.5);
-      transition: transform 0.16s ease, box-shadow 0.16s ease;
+      box-shadow: 0 0 24px rgba(255, 255, 255, 0.28), 0 10px 26px rgba(0, 0, 0, 0.58);
+      transition: transform 0.15s ease;
     }
-    .fab-add:active {
-      transform: scale(0.92);
+    .fab-plus:active { transform: scale(0.91); }
+
+    /* ============================================================
+       AUTH GATE (SIGN-IN SCREEN)
+       ============================================================ */
+    .auth-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: var(--bg-obsidian);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 20px;
+    }
+    .auth-card {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 380px;
+      padding: 32px 24px 26px;
+    }
+    .auth-error {
+      margin: 10px 0;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: var(--cut-bg);
+      border: 1px solid rgba(242, 162, 168, 0.4);
+      color: #ffdce0;
+      font-size: 12px;
+      line-height: 1.4;
     }
 
     /* ============================================================
-       BOTTOM SHEETS (ADD/EDIT & RATE/DATA)
+       BOTTOM SHEETS & INPUTS
        ============================================================ */
     .sheet-overlay {
       position: fixed;
       inset: 0;
-      z-index: 80;
-      background: rgba(0, 0, 0, 0.68);
+      z-index: 90;
+      background: rgba(0, 0, 0, 0.72);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       display: flex;
@@ -879,70 +825,66 @@
       justify-content: center;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.24s ease;
+      transition: opacity 0.22s ease;
     }
-    .sheet-overlay.open {
-      opacity: 1;
-      pointer-events: auto;
-    }
-
+    .sheet-overlay.open { opacity: 1; pointer-events: auto; }
     .sheet-panel {
       width: 100%;
       max-width: 440px;
       max-height: 92dvh;
       overflow-y: auto;
-      background: linear-gradient(180deg, #10151c 0%, #07090d 100%);
+      background: linear-gradient(180deg, #111720 0%, #06090d 100%);
       border-top: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: 30px 30px 0 0;
       padding: 12px 20px calc(22px + env(safe-area-inset-bottom));
       transform: translateY(100%);
-      transition: transform 0.32s cubic-bezier(0.32, 0.72, 0, 1);
-      box-shadow: 0 -20px 60px rgba(0, 0, 0, 0.75);
+      transition: transform 0.3s cubic-bezier(0.32, 0.72, 0, 1);
     }
-    .sheet-overlay.open .sheet-panel {
-      transform: translateY(0);
-    }
-
-    .sheet-grabber {
+    .sheet-overlay.open .sheet-panel { transform: translateY(0); }
+    .sheet-grab {
       width: 38px;
       height: 4px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.22);
       margin: 0 auto 14px;
     }
-    .sheet-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 16px;
+    .field-group { margin-bottom: 12px; }
+    .field-lbl {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-bottom: 5px;
+      padding-left: 2px;
     }
-    .sheet-title {
-      font-family: var(--font-serif);
-      font-size: 28px;
-      line-height: 1;
-      color: #ffffff;
-    }
-    .icon-close {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
+    .field-input {
+      width: 100%;
+      height: 46px;
+      border-radius: 15px;
       border: 1px solid rgba(255, 255, 255, 0.14);
       background: rgba(255, 255, 255, 0.06);
-      color: var(--text-muted);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
+      color: #ffffff;
+      font-family: var(--font-sans);
+      font-size: 16px;
+      font-weight: 500;
+      padding: 0 14px;
+      outline: none;
     }
-
-    .seg-control {
+    .field-input:focus {
+      border-color: var(--cerulean);
+      background: rgba(168, 201, 222, 0.1);
+    }
+    .seg-bar {
       display: grid;
       grid-template-columns: 1fr 1fr;
+      gap: 4px;
       padding: 4px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid rgba(255, 255, 255, 0.1);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
     .seg-btn {
       height: 36px;
@@ -954,73 +896,45 @@
       font-size: 12.5px;
       font-weight: 500;
       cursor: pointer;
-      transition: all 0.18s ease;
     }
-    .seg-btn.active {
-      background: rgba(255, 255, 255, 0.94);
-      color: #07090d;
-      font-weight: 600;
-    }
+    .seg-btn.active { background: #ffffff; color: #05080c; font-weight: 600; }
 
-    .field-group {
-      margin-bottom: 13px;
-    }
-    .field-label {
-      display: block;
-      font-size: 11px;
-      font-weight: 500;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--text-dim);
-      margin-bottom: 6px;
-      padding-left: 2px;
-    }
-    .field-input {
-      width: 100%;
-      height: 46px;
-      border-radius: 15px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: rgba(255, 255, 255, 0.055);
-      color: #ffffff;
-      font-family: var(--font-sans);
-      font-size: 16px;
-      font-weight: 500;
-      padding: 0 14px;
-      outline: none;
-      transition: border-color 0.16s ease, background 0.16s ease;
-    }
-    .field-input:focus {
-      border-color: var(--cerulean-fog);
-      background: rgba(165, 199, 216, 0.09);
-    }
-    .field-input::placeholder {
-      color: rgba(213, 226, 234, 0.34);
-    }
-
-    .preview-card {
+    /* iOS Switch */
+    .ios-switch {
       position: relative;
-      border-radius: 20px;
-      padding: 15px 16px;
-      overflow: hidden;
-      background: linear-gradient(145deg, rgba(127, 166, 189, 0.24) 0%, rgba(19, 34, 46, 0.65) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin: 14px 0 18px;
+      width: 48px;
+      height: 28px;
+      flex-shrink: 0;
     }
+    .ios-switch input { opacity: 0; width: 0; height: 0; }
+    .ios-slider {
+      position: absolute;
+      inset: 0;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      transition: background 0.2s ease;
+      cursor: pointer;
+    }
+    .ios-slider::before {
+      content: '';
+      position: absolute;
+      width: 22px; height: 22px;
+      left: 3px; top: 3px;
+      border-radius: 50%;
+      background: #ffffff;
+      transition: transform 0.2s ease;
+    }
+    .ios-switch input:checked + .ios-slider { background: #78ae9e; }
+    .ios-switch input:checked + .ios-slider::before { transform: translateX(20px); }
 
-    /* Inline two-step delete / reset buttons (no browser confirm) */
-    .btn-ghost-danger {
+    .btn-danger-ghost {
       width: 100%;
       height: 42px;
       margin-top: 10px;
       border-radius: 999px;
-      border: 1px solid rgba(242, 162, 168, 0.3);
+      border: 1px solid rgba(242, 162, 168, 0.34);
       background: transparent;
       color: var(--cut-tint);
-      font-family: var(--font-sans);
       font-size: 13px;
       font-weight: 500;
       cursor: pointer;
@@ -1031,7 +945,7 @@
       gap: 8px;
       margin-top: 10px;
     }
-    .btn-confirm-del {
+    .btn-danger-solid {
       height: 42px;
       border-radius: 999px;
       border: none;
@@ -1041,30 +955,18 @@
       font-weight: 600;
       cursor: pointer;
     }
-    .btn-cancel {
-      height: 42px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--text-muted);
-      font-size: 13px;
-      font-weight: 500;
-      cursor: pointer;
-    }
 
-    /* ============================================================
-       TOAST
-       ============================================================ */
+    /* Toast */
     .toast {
       position: fixed;
       bottom: calc(84px + env(safe-area-inset-bottom));
       left: 50%;
       transform: translateX(-50%) translateY(10px);
-      z-index: 95;
+      z-index: 150;
       padding: 10px 18px;
       border-radius: 999px;
-      background: rgba(244, 248, 251, 0.96);
-      color: #070a0e;
+      background: rgba(245, 249, 252, 0.96);
+      color: #06090d;
       font-size: 12.5px;
       font-weight: 600;
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
@@ -1073,1351 +975,1488 @@
       transition: opacity 0.2s ease, transform 0.2s ease;
       white-space: nowrap;
     }
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    .hidden {
-      display: none !important;
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 0;
     }
   </style>
 </head>
 <body>
-  <div class="app-shell">
-    <!-- Persistent Minimal Header -->
-    <header class="top-header">
-      <div class="brand">
-        <!-- Soft 8-petal white rosette brand glyph -->
-        <svg width="20" height="20" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+  <!-- Atmospheric Ambient Glow & Film Grain -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-orb orb-3"></div>
+  </div>
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <!-- ============================================================
+       AUTH GATE (SIGN-IN SCREEN — NO SIGN-UP FORM)
+       ============================================================ -->
+  <div id="authScreen" class="auth-screen hidden">
+    <div class="glass-card theme-steel auth-card">
+      <div style="display:flex;align-items:center;justify-content:center;gap:9px;margin-bottom:16px;">
+        <svg width="24" height="24" viewBox="0 0 40 40" fill="none">
           <g transform="translate(20,20)" fill="#ffffff">
-            <circle cx="0" cy="-9" r="6" opacity="0.96" />
-            <circle cx="6.4" cy="-6.4" r="6" opacity="0.96" />
-            <circle cx="9" cy="0" r="6" opacity="0.96" />
-            <circle cx="6.4" cy="6.4" r="6" opacity="0.96" />
-            <circle cx="0" cy="9" r="6" opacity="0.96" />
-            <circle cx="-6.4" cy="6.4" r="6" opacity="0.96" />
-            <circle cx="-9" cy="0" r="6" opacity="0.96" />
-            <circle cx="-6.4" cy="-6.4" r="6" opacity="0.96" />
-            <circle cx="0" cy="0" r="4.8" fill="#030406" />
+            <circle cx="0" cy="-9" r="6"/><circle cx="6.4" cy="-6.4" r="6"/>
+            <circle cx="9" cy="0" r="6"/><circle cx="6.4" cy="6.4" r="6"/>
+            <circle cx="0" cy="9" r="6"/><circle cx="-6.4" cy="6.4" r="6"/>
+            <circle cx="-9" cy="0" r="6"/><circle cx="-6.4" cy="-6.4" r="6"/>
+            <circle cx="0" cy="0" r="4.8" fill="#182b3a"/>
           </g>
         </svg>
         <span class="brand-wordmark">ShiftPay</span>
       </div>
+      <h1 class="serif" style="font-size:36px;line-height:1;text-align:center;color:#fff;">Welcome back</h1>
+      <p style="text-align:center;font-size:12.5px;color:var(--text-muted);margin:8px 0 22px;">
+        Sign in to sync your shifts securely across devices.
+      </p>
 
-      <button type="button" id="headerRateBtn" class="rate-pill tabular" aria-label="Edit hourly rate">
-        <span id="headerRateLabel">RM 15/h</span>
-        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-          <path d="M12 20h9" />
-          <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
+      <form id="authForm">
+        <div class="field-group">
+          <label for="authEmail" class="field-lbl">Email</label>
+          <input type="email" id="authEmail" class="field-input" autocomplete="email" required placeholder="you@example.com" />
+        </div>
+        <div class="field-group">
+          <label for="authPassword" class="field-lbl">Password</label>
+          <input type="password" id="authPassword" class="field-input" autocomplete="current-password" required placeholder="••••••••" />
+        </div>
+        <div id="authError" class="auth-error hidden"></div>
+        <button type="submit" id="authSubmitBtn" class="btn-primary" style="margin-top:8px;">Sign In</button>
+      </form>
+
+      <button type="button" id="continueLocalBtn" class="btn-glass" style="margin-top:12px;height:44px;font-size:12.5px;">
+        Continue locally (offline preview)
+      </button>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       MAIN APP SHELL
+       ============================================================ -->
+  <div id="appShell" class="app-shell">
+    <!-- Minimal Sticky Header -->
+    <header class="top-header">
+      <div class="brand">
+        <svg width="19" height="19" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <g transform="translate(20,20)" fill="#ffffff">
+            <circle cx="0" cy="-9" r="6"/><circle cx="6.4" cy="-6.4" r="6"/>
+            <circle cx="9" cy="0" r="6"/><circle cx="6.4" cy="6.4" r="6"/>
+            <circle cx="0" cy="9" r="6"/><circle cx="-6.4" cy="6.4" r="6"/>
+            <circle cx="-9" cy="0" r="6"/><circle cx="-6.4" cy="-6.4" r="6"/>
+            <circle cx="0" cy="0" r="4.8" fill="#030406"/>
+          </g>
         </svg>
+        <span class="brand-wordmark">ShiftPay</span>
+      </div>
+      <button type="button" id="syncStatusPill" class="sync-pill" aria-label="Sync status">
+        <span id="syncDot" class="sync-dot local"></span>
+        <span id="syncLabel">Local mode</span>
       </button>
     </header>
 
-    <!-- Scrollable Main Stage -->
     <main class="main-content">
 
       <!-- ========================================================
-           VIEW 1: SHIFTS (HOME)
+           TAB 1: SHIFTS (HOME)
            ======================================================== -->
       <section id="view-shifts" class="view active">
-        <!-- Month Switcher Pills -->
-        <div class="month-bar">
+        <div class="month-nav">
+          <button type="button" id="prevMonthBtn" class="month-arrow" aria-label="Previous month">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
           <div id="monthPills" class="month-pills no-scrollbar"></div>
-          <label class="month-picker-btn" aria-label="Pick any month">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-              <rect x="3" y="4" width="18" height="18" rx="3" />
-              <path d="M16 2v4M8 2v4M3 10h18" />
-            </svg>
-            <input type="month" id="monthPickerInput" />
-          </label>
-        </div>
-
-        <!-- Hero Atmospheric Card -->
-        <div id="heroCard" class="hero-card theme-cerulean">
-          <div class="blob blob-a" style="width:240px;height:240px;top:-60px;right:-40px;background:rgba(218,236,246,0.52);"></div>
-          <div class="blob blob-b" style="width:220px;height:220px;bottom:-50px;left:-60px;background:rgba(19,34,46,0.85);"></div>
-          <div class="grain-layer"></div>
-          <div class="hero-scrim"></div>
-
-          <div class="card-top">
-            <span id="heroMonthBadge" class="card-pill">DECEMBER 2026</span>
-            <span id="heroMetaRight" class="card-meta tabular">8 shifts · 90 hrs</span>
-          </div>
-
-          <div class="card-bottom">
-            <div id="heroTotalAmount" class="hero-amount tabular">RM 1,350<span class="hero-cents">.00</span></div>
-            <p id="heroSubtitle" class="hero-subtitle tabular">Hourly RM 1,350.00 · 0 flat gigs</p>
-          </div>
-        </div>
-
-        <!-- Centered Sparkle Insight Block -->
-        <div class="sparkle-block">
-          <div class="sparkle-orb" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="#ffffff">
-              <path d="M12 2c.6 5.2 4.8 9.4 10 10-5.2.6-9.4 4.8-10 10-.6-5.2-4.8-9.4-10-10 5.2-.6 9.4-4.8 10-10Z" />
-            </svg>
-          </div>
-          <p class="sparkle-eyebrow">Rounding impact</p>
-          <p id="heroInsightText" class="sparkle-text"></p>
-          <button type="button" id="copySummaryBtn" class="btn-glass">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="9" y="9" width="13" height="13" rx="2.5" />
-              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
-            </svg>
-            Copy summary
+          <button type="button" id="nextMonthBtn" class="month-arrow" aria-label="Next month">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m9 18 6-6-6-6"/></svg>
           </button>
         </div>
 
-        <!-- Shift Feed Controls -->
-        <div class="feed-header">
-          <span class="feed-title">Shift logs</span>
-          <div class="feed-controls">
-            <div id="filterChips" class="feed-controls"></div>
-            <button type="button" id="sortToggleBtn" class="mini-chip">Newest ↓</button>
+        <!-- Hero Card -->
+        <div class="glass-card theme-steel hero-pad">
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <span id="shiftsHeroEyebrow" class="card-eyebrow">DECEMBER 2026</span>
+            <span id="shiftsHeroCountPill" class="pill-badge tabular">8 entries</span>
+          </div>
+          <div class="hero-value-row">
+            <div id="shiftsHeroTotal" class="hero-amount tabular">RM 1,350.00</div>
+            <button type="button" class="eye-btn" data-toggle-privacy aria-label="Toggle privacy mode"></button>
+          </div>
+          <p id="shiftsHeroSplit" class="hero-sub tabular">Hourly RM 1,350.00 · 0 flat gigs</p>
+
+          <div class="stat-strip tabular">
+            <div>
+              <div class="stat-lbl">Payable Hrs</div>
+              <div id="statHrs" class="stat-val">90h</div>
+            </div>
+            <div style="border-left:1px solid rgba(255,255,255,0.1);border-right:1px solid rgba(255,255,255,0.1);">
+              <div class="stat-lbl">Shifts</div>
+              <div id="statShifts" class="stat-val">8</div>
+            </div>
+            <div>
+              <div class="stat-lbl">Cut Time</div>
+              <div id="statCut" class="stat-val" style="color:var(--cut-tint);">30m</div>
+            </div>
           </div>
         </div>
 
-        <!-- Shift Cards List -->
-        <div id="shiftList" class="shift-list"></div>
+        <div class="section-row">
+          <span class="section-label">Entries</span>
+          <div style="display:flex;gap:6px;">
+            <button type="button" id="sortShiftsBtn" class="mini-chip">Newest ↓</button>
+          </div>
+        </div>
+        <div id="shiftsList" class="stack-list"></div>
       </section>
 
       <!-- ========================================================
-           VIEW 2: ARCHIVE (MULTI-MONTH STORY CARDS)
+           TAB 2: TRENDS (ALL ANALYTICS CARDS + 7D & 1M)
+           ======================================================== -->
+      <section id="view-trends" class="view">
+        <div class="trend-stack">
+          <!-- a. Hero Range Card -->
+          <div class="glass-card theme-steel card-pad">
+            <div class="range-pills" id="trendRangePills">
+              <button type="button" class="range-pill" data-range="7D">7D</button>
+              <button type="button" class="range-pill" data-range="1M">1M</button>
+              <button type="button" class="range-pill active" data-range="3M">3M</button>
+              <button type="button" class="range-pill" data-range="6M">6M</button>
+              <button type="button" class="range-pill" data-range="1Y">1Y</button>
+              <button type="button" class="range-pill" data-range="All">All</button>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+              <span id="trendDateSpan" class="card-eyebrow tabular">Oct – Dec 2026</span>
+              <span id="trendDeltaBadge" class="pill-badge up tabular">—</span>
+            </div>
+            <div class="hero-value-row">
+              <div id="trendHeroTotal" class="hero-amount tabular">RM 5,760.00</div>
+              <button type="button" class="eye-btn" data-toggle-privacy aria-label="Toggle privacy mode"></button>
+            </div>
+            <p id="trendHeroAvg" class="hero-sub tabular">RM 1,920.00 / month average</p>
+            <div id="trendEmptyAction" class="hidden" style="margin-top:12px;">
+              <button type="button" id="jumpLatest7Btn" class="btn-subtle" style="width:100%;font-size:12px;">View latest 7 active days</button>
+            </div>
+          </div>
+
+          <!-- b. Interactive Stacked Bar Chart -->
+          <div class="glass-card theme-slate card-pad">
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <span class="card-eyebrow">Earning breakdown</span>
+              <div style="display:flex;gap:10px;font-size:10px;color:var(--text-dim);">
+                <span style="display:inline-flex;align-items:center;gap:4px;"><span style="width:7px;height:7px;border-radius:2px;background:var(--steel-light);"></span>Hourly</span>
+                <span style="display:inline-flex;align-items:center;gap:4px;"><span style="width:7px;height:7px;border-radius:2px;background:var(--sage-light);"></span>Flat</span>
+              </div>
+            </div>
+            <div id="trendChartStage" class="chart-stage"></div>
+            <div id="trendTooltip" class="chart-tooltip tabular"></div>
+          </div>
+
+          <!-- c. Income Mix & Client Breakdown -->
+          <div class="glass-card theme-sage card-pad">
+            <span class="card-eyebrow">Income mix &amp; clients</span>
+            <div class="mix-bar">
+              <div id="mixHourlyBar" class="mix-hourly" style="width:89%;"></div>
+              <div id="mixFlatBar" class="mix-flat" style="width:11%;"></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:11.5px;margin-bottom:14px;" class="tabular">
+              <span id="mixHourlyText" style="color:var(--cerulean);">Hourly 89.1%</span>
+              <span id="mixFlatText" style="color:#bfe3d8;">Flat 10.9%</span>
+            </div>
+            <div id="clientBreakdownList" style="display:flex;flex-direction:column;gap:8px;"></div>
+          </div>
+
+          <!-- d. Records & Consistency (2x2 Grid) -->
+          <div class="records-grid">
+            <div class="record-tile">
+              <span id="recBestLabel" class="card-eyebrow">Best month</span>
+              <div id="recBestVal" class="record-val tabular">RM 2,835</div>
+              <div id="recBestSub" class="record-sub tabular">Nov 2026 · 147h</div>
+            </div>
+            <div class="record-tile">
+              <span class="card-eyebrow">Biggest shift</span>
+              <div id="recBigVal" class="record-val tabular">RM 240</div>
+              <div id="recBigSub" class="record-sub tabular">9 Nov · 16h</div>
+            </div>
+            <div class="record-tile">
+              <span class="card-eyebrow">Avg hourly shift</span>
+              <div id="recAvgVal" class="record-val tabular">RM 160</div>
+              <div id="recAvgSub" class="record-sub tabular">10.7h average</div>
+            </div>
+            <div class="record-tile">
+              <span class="card-eyebrow">Effective rate</span>
+              <div id="recEffVal" class="record-val tabular">RM 14.96</div>
+              <div id="recEffSub" class="record-sub tabular">vs RM 15/h · 60m cut</div>
+            </div>
+          </div>
+
+          <!-- e. Weekday & Hours Pattern -->
+          <div class="glass-card theme-slate card-pad">
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <span class="card-eyebrow">Weekday pattern</span>
+              <div style="display:flex;gap:4px;">
+                <button type="button" class="mini-chip active" data-wd-mode="rm">RM</button>
+                <button type="button" class="mini-chip" data-wd-mode="hrs">Hrs</button>
+              </div>
+            </div>
+            <div id="weekdayBars" class="weekday-bars"></div>
+            <div style="margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,0.08);">
+              <span class="card-eyebrow">Hours worked</span>
+              <div id="hoursMiniBars" class="weekday-bars" style="height:64px;grid-template-columns:repeat(auto-fit,minmax(24px,1fr));margin-top:10px;"></div>
+            </div>
+          </div>
+
+          <!-- f. Monthly Goal Ring & Pace Projection -->
+          <div class="glass-card theme-steel card-pad">
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <span id="goalEyebrow" class="card-eyebrow">Monthly goal · Dec 2026</span>
+              <button type="button" id="editGoalQuickBtn" class="mini-chip">Edit goal</button>
+            </div>
+            <div class="goal-layout">
+              <div class="ring-wrap">
+                <svg width="96" height="96" viewBox="0 0 96 96">
+                  <circle cx="48" cy="48" r="40" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="8" />
+                  <circle id="goalRingArc" cx="48" cy="48" r="40" fill="none" stroke="#a8c9de" stroke-width="8"
+                    stroke-linecap="round" stroke-dasharray="251.33" stroke-dashoffset="80"
+                    transform="rotate(-90 48 48)" style="transition:stroke-dashoffset 0.5s ease;" />
+                </svg>
+                <div class="ring-center tabular">
+                  <span id="goalPctText" style="font-size:18px;font-weight:600;color:#fff;">68%</span>
+                </div>
+              </div>
+              <div style="flex:1;min-width:0;" class="tabular">
+                <div id="goalEarnedLine" class="serif" style="font-size:26px;line-height:1.05;color:#fff;">RM 1,350</div>
+                <div id="goalTargetLine" style="font-size:12px;color:var(--text-muted);margin-top:3px;">of RM 2,000 goal</div>
+                <div id="goalPaceLine" style="font-size:11.5px;color:var(--cerulean);margin-top:8px;line-height:1.35;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================
+           TAB 3: ARCHIVE
            ======================================================== -->
       <section id="view-archive" class="view">
-        <div class="view-header">
-          <h2 class="view-title">Archive</h2>
-          <span id="archiveMeta" class="card-meta tabular">2026 · All records</span>
+        <div class="section-row" style="margin-top:4px;">
+          <h2 class="serif" style="font-size:36px;line-height:1;color:#fff;">Archive</h2>
+          <span id="archiveAllCount" class="card-eyebrow tabular">3 months</span>
         </div>
-
-        <!-- Portrait Story Cards Carousel -->
-        <div id="storyCarousel" class="story-carousel no-scrollbar"></div>
-
-        <!-- Centered Sparkle All-Time Total -->
-        <div class="sparkle-block">
-          <div class="sparkle-orb" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="#ffffff">
-              <path d="M12 2c.6 5.2 4.8 9.4 10 10-5.2.6-9.4 4.8-10 10-.6-5.2-4.8-9.4-10-10 5.2-.6 9.4-4.8 10-10Z" />
-            </svg>
-          </div>
-          <p class="sparkle-eyebrow">All-time earnings</p>
-          <div id="archiveTotalAmount" class="hero-amount tabular" style="margin-bottom:8px;">RM 5,760<span class="hero-cents">.00</span></div>
-          <p id="archiveSubtitle" class="card-meta tabular">342 payable hours · 32 shifts · 3 flat gigs</p>
-        </div>
-
-        <!-- Frosted Export Ledger Card -->
-        <div class="export-card">
-          <div class="grain-layer" style="opacity:0.08;"></div>
-          <div class="export-top" style="position:relative;z-index:3;">
-            <div class="export-swatch">
-              <div class="blob blob-a" style="width:70px;height:70px;top:-10px;right:-10px;background:rgba(218,236,246,0.65);filter:blur(16px);"></div>
-            </div>
-            <div style="min-width:0;">
-              <p class="serif" style="font-size:23px;line-height:1;color:#fff;">Export ledger</p>
-              <div class="export-chips">
-                <span class="export-chip">#hourly</span>
-                <span class="export-chip">#gigs</span>
-                <span class="export-chip">#rm</span>
-              </div>
-              <p style="font-size:12px;line-height:1.4;color:rgba(235,244,249,0.85);">
-                Download every shift and flat gig as a clean spreadsheet.
-              </p>
-            </div>
-          </div>
-          <button type="button" id="archiveExportBtn" class="btn-white" style="position:relative;z-index:3;">Export CSV</button>
-        </div>
-
-        <!-- Editorial Breakdown List & Proportional Bars -->
-        <div class="breakdown-list">
-          <p class="feed-title" style="margin-bottom:8px;">Breakdown</p>
-          <div class="breakdown-row">
-            <span style="color:var(--text-muted);">Hourly earnings</span>
-            <span id="bkHourly" class="tabular" style="font-weight:500;">RM 0.00</span>
-          </div>
-          <div class="breakdown-row">
-            <span style="color:var(--text-muted);">Flat gigs</span>
-            <span id="bkFlat" class="tabular" style="font-weight:500;">RM 0.00</span>
-          </div>
-          <div class="breakdown-row">
-            <span style="color:var(--text-muted);">Avg per hourly shift</span>
-            <span id="bkAvg" class="tabular" style="font-weight:500;">RM 0.00</span>
-          </div>
-          <div class="breakdown-row">
-            <span style="color:var(--text-muted);">Total rounding loss</span>
-            <span id="bkLoss" class="tabular" style="color:var(--cut-tint);font-weight:500;">0m · RM 0.00</span>
-          </div>
-
-          <p class="feed-title" style="margin:22px 0 4px;">By month</p>
-          <div id="archiveBars" class="bar-chart"></div>
-        </div>
+        <div id="archiveCards" class="stack-list"></div>
       </section>
 
       <!-- ========================================================
-           VIEW 3: CUTS (ROUNDING IMPACT & LIVE SIMULATOR)
+           TAB 4: CUTS (ROUNDING LEDGER + SIMULATOR)
            ======================================================== -->
       <section id="view-cuts" class="view">
-        <div class="view-header">
-          <h2 class="view-title">Rounding cuts</h2>
-          <span class="card-meta">In ↑ · Out ↓</span>
+        <div class="glass-card theme-slate hero-pad">
+          <span class="card-eyebrow">Cumulative rounding loss</span>
+          <div class="hero-value-row">
+            <div id="cutsTotalRM" class="hero-amount tabular">RM 15.00</div>
+            <button type="button" class="eye-btn" data-toggle-privacy aria-label="Toggle privacy mode"></button>
+          </div>
+          <p id="cutsTotalMeta" class="hero-sub tabular">60m trimmed · Effective RM 14.96/h vs RM 15/h</p>
         </div>
 
-        <!-- Cuts Hero Card -->
-        <div class="hero-card theme-dusk" style="min-height:210px;">
-          <div class="blob blob-b" style="width:200px;height:200px;top:-40px;left:-40px;background:rgba(218,236,246,0.34);"></div>
-          <div class="grain-layer"></div>
-          <div class="hero-scrim"></div>
-          <div class="card-top">
-            <span class="card-pill">ALL TIME LOSS</span>
-            <span id="cutsActiveMonthMeta" class="card-meta tabular">Dec: 30m</span>
+        <div class="glass-card theme-steel card-pad" style="margin-top:14px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+            <span class="card-eyebrow">Live rounding simulator</span>
+            <span id="simOvernightBadge" class="pill-badge hidden">+1d</span>
           </div>
-          <div class="card-bottom">
-            <div id="cutsTotalAmount" class="hero-amount tabular">RM 15<span class="hero-cents">.00</span></div>
-            <p id="cutsTotalSub" class="hero-subtitle tabular">60 minutes trimmed · 9:05am → 10:00am · 6:45pm → 6:00pm</p>
-          </div>
-        </div>
-
-        <!-- Live Shift Rounding Simulator -->
-        <div class="sim-card">
-          <div class="card-top" style="margin-bottom:4px;">
-            <span class="card-pill">SIMULATOR</span>
-            <span class="card-meta">Test any shift</span>
-          </div>
-          <div class="sim-grid">
-            <div>
-              <label for="simIn" class="field-label">Clock In</label>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <div class="field-group" style="margin-bottom:0;">
+              <label for="simIn" class="field-lbl">Clock In</label>
               <input type="time" id="simIn" class="field-input tabular" value="09:05" />
             </div>
-            <div>
-              <label for="simOut" class="field-label">Clock Out</label>
+            <div class="field-group" style="margin-bottom:0;">
+              <label for="simOut" class="field-lbl">Clock Out</label>
               <input type="time" id="simOut" class="field-input tabular" value="18:45" />
             </div>
           </div>
-          <div class="sim-output">
+          <div style="margin-top:12px;padding:12px 14px;border-radius:16px;background:rgba(3,4,6,0.42);border:1px solid rgba(255,255,255,0.1);display:flex;justify-content:space-between;align-items:center;" class="tabular">
             <div>
-              <p id="simRange" class="tabular" style="font-size:13px;font-weight:500;color:#fff;">10:00 → 18:00</p>
-              <p id="simLoss" class="tabular" style="font-size:11.5px;color:var(--cut-tint);margin-top:3px;">−1h 40m · −RM 25.00</p>
+              <div id="simRoundedRange" style="font-size:13px;font-weight:500;color:#fff;">10:00 → 18:00</div>
+              <div id="simCutMeta" style="font-size:11px;color:var(--cut-tint);margin-top:2px;">Cut 1h 40m · −RM 25.00</div>
             </div>
             <div style="text-align:right;">
-              <p id="simPay" class="serif tabular" style="font-size:26px;line-height:1;color:#fff;">RM 120.00</p>
-              <p id="simHrs" class="tabular" style="font-size:11px;color:var(--cerulean-fog);margin-top:3px;">8 hrs payable</p>
+              <div id="simPayVal" class="serif" style="font-size:25px;line-height:1;color:#fff;">RM 120.00</div>
+              <div id="simHrsVal" style="font-size:11px;color:var(--cerulean);margin-top:2px;">8h payable</div>
             </div>
           </div>
-          <button type="button" id="simLogBtn" class="btn-glass" style="height:44px;font-size:13px;">Log this shift</button>
         </div>
 
-        <!-- Affected Shifts Ledger -->
-        <div class="feed-header">
-          <span class="feed-title">Affected shifts</span>
-          <span id="affectedCount" class="card-meta tabular">0 shifts</span>
+        <div class="section-row">
+          <span class="section-label">Affected shifts</span>
+          <span id="cutsAffectedCount" class="card-eyebrow tabular">2 shifts</span>
         </div>
-        <div id="affectedList" class="shift-list"></div>
+        <div id="cutsList" class="stack-list"></div>
+      </section>
+
+      <!-- ========================================================
+           TAB 5: RATE & SETTINGS
+           ======================================================== -->
+      <section id="view-rate" class="view">
+        <div class="trend-stack">
+          <!-- Hourly Rate -->
+          <div class="glass-card theme-steel card-pad">
+            <span class="card-eyebrow">Hourly rate (RM/hr)</span>
+            <div class="field-group" style="margin:10px 0 12px;">
+              <input type="number" id="settingRateInput" class="field-input tabular" min="0" step="0.5" value="15" />
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+              <button type="button" id="saveRateNewBtn" class="btn-glass" style="font-size:12px;">Save for new</button>
+              <button type="button" id="applyRateAllBtn" class="btn-primary" style="height:46px;font-size:12px;">Apply to all</button>
+            </div>
+          </div>
+
+          <!-- Monthly Goal -->
+          <div class="glass-card theme-slate card-pad">
+            <span class="card-eyebrow">Monthly earning goal (RM)</span>
+            <div style="display:flex;gap:8px;margin-top:10px;">
+              <input type="number" id="settingGoalInput" class="field-input tabular" min="0" step="50" value="2000" />
+              <button type="button" id="saveGoalBtn" class="btn-subtle" style="height:46px;padding:0 18px;">Save</button>
+            </div>
+          </div>
+
+          <!-- Privacy Mode -->
+          <div class="glass-card theme-sage card-pad">
+            <span class="card-eyebrow">Privacy mode</span>
+            <div class="setting-row" style="margin-top:6px;">
+              <div>
+                <div style="font-size:14px;font-weight:500;color:#fff;">Hide all RM figures</div>
+                <div style="font-size:11.5px;color:var(--text-muted);">Masks totals across every tab</div>
+              </div>
+              <label class="ios-switch">
+                <input type="checkbox" id="togglePrivacySwitch" />
+                <span class="ios-slider"></span>
+              </label>
+            </div>
+            <div class="setting-row" style="border-top:1px solid rgba(255,255,255,0.08);">
+              <div>
+                <div style="font-size:14px;font-weight:500;color:#fff;">Start hidden by default</div>
+                <div style="font-size:11.5px;color:var(--text-muted);">Always open with totals masked</div>
+              </div>
+              <label class="ios-switch">
+                <input type="checkbox" id="toggleStartHiddenSwitch" />
+                <span class="ios-slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Cloud Account & Sync -->
+          <div class="glass-card theme-slate card-pad">
+            <span class="card-eyebrow">Cloud account &amp; sync</span>
+            <div style="margin:10px 0 12px;">
+              <div id="accountEmailText" style="font-size:14px;font-weight:500;color:#fff;">Not signed in (Local mode)</div>
+              <div id="accountSyncMeta" style="font-size:11.5px;color:var(--text-muted);margin-top:3px;">Data stored on this device only</div>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <button type="button" id="syncNowBtn" class="btn-glass" style="flex:1;height:44px;">Sync now</button>
+              <button type="button" id="authActionBtn" class="btn-subtle" style="flex:1;height:44px;">Sign in</button>
+            </div>
+          </div>
+
+          <!-- Data & Backups -->
+          <div class="glass-card theme-slate card-pad">
+            <span class="card-eyebrow">Data &amp; backups</span>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;">
+              <button type="button" id="copyMonthBtn" class="btn-subtle">Copy Month</button>
+              <button type="button" id="copyAllBtn" class="btn-subtle">Copy All</button>
+              <button type="button" id="exportCsvBtn" class="btn-subtle">Export CSV</button>
+              <button type="button" id="exportJsonBtn" class="btn-subtle">Export JSON</button>
+            </div>
+            <label class="btn-glass" style="margin-top:8px;height:42px;font-size:12.5px;cursor:pointer;">
+              Import JSON Backup
+              <input type="file" id="importJsonInput" accept="application/json,.json" class="hidden" />
+            </label>
+            <button type="button" id="resetSeedInitBtn" class="btn-danger-ghost">Reset to Oct–Dec seed</button>
+            <div id="resetSeedConfirmRow" class="confirm-row hidden">
+              <button type="button" id="resetSeedCancelBtn" class="btn-subtle">Cancel</button>
+              <button type="button" id="resetSeedConfirmBtn" class="btn-danger-solid">Confirm reset</button>
+            </div>
+          </div>
+        </div>
       </section>
     </main>
 
-    <!-- ========================================================
-         FLOATING BOTTOM DOCK + ALWAYS-VISIBLE + ADD SHIFT BUTTON
-         ======================================================== -->
-    <nav class="floating-dock" aria-label="Primary navigation">
-      <div class="dock-tabs">
-        <button type="button" class="dock-btn active" data-view="shifts" aria-label="Shifts">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M3 10.5 12 3l9 7.5V20a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 20Z" />
-          </svg>
-          <span class="dock-label">Shifts</span>
+    <!-- ============================================================
+         FLOATING BOTTOM DOCK + PURE WHITE + FAB
+         ============================================================ -->
+    <div class="dock-bar">
+      <nav class="dock-pill" aria-label="Primary navigation">
+        <button type="button" class="dock-tab active" data-tab="shifts" aria-label="Shifts">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 20Z"/></svg>
+          <span class="tab-lbl">Shifts</span>
         </button>
-
-        <button type="button" class="dock-btn" data-view="archive" aria-label="Archive">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="3" width="7" height="7" rx="1.8" />
-            <rect x="14" y="3" width="7" height="7" rx="1.8" />
-            <rect x="3" y="14" width="7" height="7" rx="1.8" />
-            <rect x="14" y="14" width="7" height="7" rx="1.8" />
-          </svg>
-          <span class="dock-label">Archive</span>
+        <button type="button" class="dock-tab" data-tab="trends" aria-label="Trends">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>
+          <span class="tab-lbl">Trends</span>
         </button>
-
-        <button type="button" class="dock-btn" data-view="cuts" aria-label="Cuts">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 3c.5 4.2 3.8 7.5 8 8-4.2.5-7.5 3.8-8 8-.5-4.2-3.8-7.5-8-8 4.2-.5 7.5-3.8 8-8Z" />
-          </svg>
-          <span class="dock-label">Cuts</span>
+        <button type="button" class="dock-tab" data-tab="archive" aria-label="Archive">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></svg>
+          <span class="tab-lbl">Archive</span>
         </button>
-
-        <button type="button" class="dock-btn" id="dockRateBtn" aria-label="Rate and settings">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-            <path d="M4 6h16M4 12h16M4 18h16" />
-            <circle cx="9" cy="6" r="2" fill="#0e1115" />
-            <circle cx="15" cy="12" r="2" fill="#0e1115" />
-            <circle cx="10" cy="18" r="2" fill="#0e1115" />
-          </svg>
-          <span class="dock-label">Rate</span>
+        <button type="button" class="dock-tab" data-tab="cuts" aria-label="Cuts">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c.5 4.2 3.8 7.5 8 8-4.2.5-7.5 3.8-8 8-.5-4.2-3.8-7.5-8-8 4.2-.5 7.5-3.8 8-8Z"/></svg>
+          <span class="tab-lbl">Cuts</span>
         </button>
-      </div>
-
-      <!-- Always-visible Floating White Add Shift (+) Button -->
-      <button type="button" id="fabAddBtn" class="fab-add" aria-label="Add shift">
-        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
-          <path d="M12 5v14M5 12h14" />
-        </svg>
+        <button type="button" class="dock-tab" data-tab="rate" aria-label="Rate">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2" fill="#0d1116"/><circle cx="15" cy="12" r="2" fill="#0d1116"/><circle cx="10" cy="18" r="2" fill="#0d1116"/></svg>
+          <span class="tab-lbl">Rate</span>
+        </button>
+      </nav>
+      <button type="button" id="fabAddBtn" class="fab-plus" aria-label="Add shift">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
       </button>
-    </nav>
+    </div>
   </div>
 
-  <!-- ========================================================
-       BOTTOM SHEET: ADD / EDIT SHIFT OR FLAT GIG
-       ======================================================== -->
-  <div id="entrySheet" class="sheet-overlay" role="dialog" aria-modal="true" aria-labelledby="entrySheetTitle">
+  <!-- ============================================================
+       ADD / EDIT SHIFT BOTTOM SHEET
+       ============================================================ -->
+  <div id="entrySheet" class="sheet-overlay" role="dialog" aria-modal="true">
     <div class="sheet-panel">
-      <div class="sheet-grabber"></div>
-      <div class="sheet-head">
-        <h3 id="entrySheetTitle" class="sheet-title">New entry</h3>
-        <button type="button" class="icon-close" data-close-sheet aria-label="Close">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-            <path d="M18 6 6 18M6 6l12 12" />
-          </svg>
+      <div class="sheet-grab"></div>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+        <h3 id="sheetTitle" class="serif" style="font-size:28px;color:#fff;">New shift</h3>
+        <button type="button" id="closeSheetBtn" class="eye-btn" style="width:34px;height:34px;" aria-label="Close">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
         </button>
       </div>
 
-      <div class="seg-control">
+      <div class="seg-bar">
         <button type="button" id="segHourly" class="seg-btn active">Hourly Shift</button>
         <button type="button" id="segFlat" class="seg-btn">Flat Gig</button>
       </div>
 
       <form id="entryForm">
         <div class="field-group">
-          <label for="entryDate" class="field-label">Date</label>
-          <input type="date" id="entryDate" class="field-input tabular" required />
+          <label for="fDate" class="field-lbl">Date</label>
+          <input type="date" id="fDate" class="field-input tabular" required />
         </div>
 
-        <!-- Hourly Fields -->
-        <div id="hourlyFields">
+        <div id="fHourlyWrap">
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
             <div class="field-group">
-              <label for="entryClockIn" class="field-label">Clock In</label>
-              <input type="time" id="entryClockIn" class="field-input tabular" value="09:00" />
+              <label for="fIn" class="field-lbl">Clock In</label>
+              <input type="time" id="fIn" class="field-input tabular" value="09:00" />
             </div>
             <div class="field-group">
-              <label for="entryClockOut" class="field-label">Clock Out</label>
-              <input type="time" id="entryClockOut" class="field-input tabular" value="18:00" />
+              <label for="fOut" class="field-lbl">Clock Out</label>
+              <input type="time" id="fOut" class="field-input tabular" value="18:00" />
             </div>
           </div>
-
-          <div class="field-group">
-            <label for="entryNote" class="field-label">Venue / Note (optional)</label>
-            <input type="text" id="entryNote" class="field-input" maxlength="60" placeholder="e.g., MITEC, Pavilion" />
+          <div style="display:grid;grid-template-columns:1fr 1.6fr;gap:10px;">
+            <div class="field-group">
+              <label for="fRate" class="field-lbl">Rate (RM)</label>
+              <input type="number" id="fRate" class="field-input tabular" min="0" step="0.5" value="15" />
+            </div>
+            <div class="field-group">
+              <label for="fNote" class="field-lbl">Note (optional)</label>
+              <input type="text" id="fNote" class="field-input" maxlength="60" placeholder="Venue / event" />
+            </div>
           </div>
-
-          <!-- Live Rounding Preview Card -->
-          <div class="preview-card">
+          <!-- Real-time Rounding Preview -->
+          <div style="padding:14px 16px;border-radius:20px;background:rgba(77,114,139,0.22);border:1px solid rgba(255,255,255,0.16);display:flex;justify-content:space-between;align-items:center;margin:6px 0 16px;" class="tabular">
             <div>
-              <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px;">
-                <span id="prevOvernight" class="card-pill hidden" style="padding:2px 7px;font-size:8.5px;">+1d</span>
-                <span id="prevCutPill" class="card-pill" style="padding:2px 7px;font-size:8.5px;">No cut</span>
+              <div style="display:flex;gap:5px;margin-bottom:4px;">
+                <span id="prevOvernight" class="pill-badge hidden">+1d</span>
+                <span id="prevCutPill" class="pill-badge">No cut</span>
               </div>
-              <p id="prevRange" class="tabular" style="font-size:13px;font-weight:500;color:#fff;">09:00 → 18:00</p>
-              <p id="prevLossText" class="tabular" style="font-size:11px;color:var(--text-muted);margin-top:2px;">Whole hours matched</p>
+              <div id="prevRange" style="font-size:13px;font-weight:500;color:#fff;">09:00 → 18:00</div>
+              <div id="prevCutSub" style="font-size:11px;color:var(--text-muted);margin-top:2px;">Whole hours matched</div>
             </div>
             <div style="text-align:right;">
-              <p id="prevPay" class="serif tabular" style="font-size:29px;line-height:1;color:#fff;">RM 135.00</p>
-              <p id="prevHrs" class="tabular" style="font-size:11px;color:var(--cerulean-fog);margin-top:3px;">9 hrs payable</p>
+              <div id="prevPay" class="serif" style="font-size:28px;line-height:1;color:#fff;">RM 135.00</div>
+              <div id="prevHrs" style="font-size:11px;color:var(--cerulean);margin-top:2px;">9h payable</div>
             </div>
           </div>
         </div>
 
-        <!-- Flat Gig Fields -->
-        <div id="flatFields" class="hidden">
+        <div id="fFlatWrap" class="hidden">
           <div class="field-group">
-            <label for="gigTitle" class="field-label">Gig Title / Client</label>
-            <input type="text" id="gigTitle" class="field-input" maxlength="60" placeholder="e.g., Aaron — Pavilion" />
+            <label for="fLabel" class="field-lbl">Label / Client</label>
+            <input type="text" id="fLabel" class="field-input" maxlength="60" placeholder="e.g., Aaron — PJ" />
           </div>
           <div class="field-group">
-            <label for="gigAmount" class="field-label">Amount (RM)</label>
-            <input type="number" id="gigAmount" class="field-input tabular" min="0" step="0.01" placeholder="220.00" />
+            <label for="fAmount" class="field-lbl">Amount (RM)</label>
+            <input type="number" id="fAmount" class="field-input tabular" min="0" step="0.01" placeholder="220.00" />
           </div>
           <div class="field-group">
-            <label for="gigNote" class="field-label">Note (optional)</label>
-            <input type="text" id="gigNote" class="field-input" maxlength="60" placeholder="Optional details" />
+            <label for="fFlatNote" class="field-lbl">Note (optional)</label>
+            <input type="text" id="fFlatNote" class="field-input" maxlength="60" placeholder="Optional details" />
           </div>
         </div>
 
-        <button type="submit" id="saveEntryBtn" class="btn-white">Save Shift</button>
+        <button type="submit" id="saveEntryBtn" class="btn-primary">Save Shift</button>
 
-        <!-- Inline Two-Step Delete (only visible when editing) -->
-        <div id="deleteArea" class="hidden">
-          <button type="button" id="deleteInitBtn" class="btn-ghost-danger">Delete entry</button>
-          <div id="deleteConfirmRow" class="confirm-row hidden">
-            <button type="button" id="deleteCancelBtn" class="btn-cancel">Cancel</button>
-            <button type="button" id="deleteConfirmBtn" class="btn-confirm-del">Confirm delete</button>
+        <div id="deleteWrap" class="hidden">
+          <button type="button" id="delInitBtn" class="btn-danger-ghost">Delete</button>
+          <div id="delConfirmRow" class="confirm-row hidden">
+            <button type="button" id="delCancelBtn" class="btn-subtle">Cancel</button>
+            <button type="button" id="delConfirmBtn" class="btn-danger-solid">Confirm delete</button>
           </div>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- ========================================================
-       BOTTOM SHEET: HOURLY RATE, RULES & DATA
-       ======================================================== -->
-  <div id="rateSheet" class="sheet-overlay" role="dialog" aria-modal="true" aria-labelledby="rateSheetTitle">
-    <div class="sheet-panel">
-      <div class="sheet-grabber"></div>
-      <div class="sheet-head">
-        <h3 id="rateSheetTitle" class="sheet-title">Rate &amp; data</h3>
-        <button type="button" class="icon-close" data-close-sheet aria-label="Close">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-            <path d="M18 6 6 18M6 6l12 12" />
-          </svg>
-        </button>
-      </div>
-
-      <div class="field-group">
-        <label for="rateInput" class="field-label">Global Hourly Rate (RM)</label>
-        <input type="number" id="rateInput" class="field-input tabular" min="0" step="0.50" value="15.00" />
-      </div>
-
-      <div class="preview-card" style="margin:10px 0 16px;">
-        <div style="text-align:center;flex:1;">
-          <p class="card-meta">1 hour</p>
-          <p id="ratePrev1" class="serif tabular" style="font-size:21px;color:#fff;margin-top:2px;">RM 15</p>
-        </div>
-        <div style="width:1px;height:28px;background:rgba(255,255,255,0.14);"></div>
-        <div style="text-align:center;flex:1;">
-          <p class="card-meta">9 hours</p>
-          <p id="ratePrev9" class="serif tabular" style="font-size:21px;color:#fff;margin-top:2px;">RM 135</p>
-        </div>
-        <div style="width:1px;height:28px;background:rgba(255,255,255,0.14);"></div>
-        <div style="text-align:center;flex:1;">
-          <p class="card-meta">12 hours</p>
-          <p id="ratePrev12" class="serif tabular" style="font-size:21px;color:#fff;margin-top:2px;">RM 180</p>
-        </div>
-      </div>
-
-      <div style="border-radius:16px;padding:13px 15px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.09);font-size:12px;line-height:1.5;color:var(--text-muted);margin-bottom:16px;">
-        <strong style="color:#fff;font-weight:500;">Rounding rule:</strong> Clock-in always rounds <em>up</em> to the next hour (09:05 → 10:00). Clock-out always rounds <em>down</em> (18:45 → 18:00). Overnight shifts ending past midnight are handled automatically.
-      </div>
-
-      <div style="display:flex;flex-direction:column;gap:9px;">
-        <button type="button" id="sheetCopyBtn" class="btn-glass" style="height:44px;font-size:13px;">Copy current month summary</button>
-        <button type="button" id="sheetExportBtn" class="btn-white" style="height:44px;font-size:13px;">Export full CSV</button>
-      </div>
-
-      <!-- Inline Two-Step Reset Sample Data -->
-      <button type="button" id="resetInitBtn" class="btn-ghost-danger">Reset sample data</button>
-      <div id="resetConfirmRow" class="confirm-row hidden">
-        <button type="button" id="resetCancelBtn" class="btn-cancel">Cancel</button>
-        <button type="button" id="resetConfirmBtn" class="btn-confirm-del">Restore Oct–Dec</button>
-      </div>
-
-      <p style="margin-top:16px;text-align:center;font-size:11px;line-height:1.45;color:var(--text-dim);">
-        iPhone tip: Safari → Share → Add to Home Screen (Open as Web App ON) for full-screen use.
-      </p>
-    </div>
-  </div>
-
-  <!-- Toast Banner -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script>
-    (function () {
-      'use strict';
+  <!-- ============================================================
+       APP SCRIPT (ES MODULE + FIREBASE v11 MODULAR CDN)
+       ============================================================ -->
+  <script type="module">
+    const STORAGE_KEY = 'shiftpay_cloud_cache_v1';
+    const firebaseConfig = {
+      apiKey: "AIzaSyDLy4LP6QPkNjivGUeOE1xcCeIyOQhNMWY",
+      authDomain: "shift-calculator-c73d7.firebaseapp.com",
+      projectId: "shift-calculator-c73d7",
+      storageBucket: "shift-calculator-c73d7.firebasestorage.app",
+      messagingSenderId: "445541190213",
+      appId: "1:445541190213:web:ed9e65c408464114e4712c",
+      measurementId: "G-JV51756NMH"
+    };
 
-      const STORAGE_KEY = 'shiftpay_editorial_v1';
-      const DEFAULT_RATE = 15;
-      const DEFAULT_MONTH = '2026-12';
-      const TODAY_DEFAULT = '2026-12-26';
+    /*
+     * NOTE: Once your Oct–Dec 2026 shifts are confirmed saved inside your
+     * Firebase Firestore account, you may safely replace INITIAL_SHIFTS below
+     * with `const INITIAL_SHIFTS = [];` so your public GitHub HTML file stays
+     * completely free of personal shift history.
+     */
+    const INITIAL_SHIFTS = [
+      // October 2026 — 11 hourly shifts = RM 1,575.00 (105h, 0m cut)
+      { id: 'oct-01', type: 'hourly', date: '2026-10-07', clockIn: '09:00', clockOut: '18:00', rate: 15, note: '' },
+      { id: 'oct-02', type: 'hourly', date: '2026-10-08', clockIn: '09:00', clockOut: '18:00', rate: 15, note: '' },
+      { id: 'oct-03', type: 'hourly', date: '2026-10-09', clockIn: '09:00', clockOut: '18:00', rate: 15, note: '' },
+      { id: 'oct-04', type: 'hourly', date: '2026-10-14', clockIn: '09:00', clockOut: '19:00', rate: 15, note: '' },
+      { id: 'oct-05', type: 'hourly', date: '2026-10-20', clockIn: '09:00', clockOut: '18:00', rate: 15, note: '' },
+      { id: 'oct-06', type: 'hourly', date: '2026-10-21', clockIn: '09:00', clockOut: '18:00', rate: 15, note: '' },
+      { id: 'oct-07', type: 'hourly', date: '2026-10-22', clockIn: '09:00', clockOut: '18:00', rate: 15, note: '' },
+      { id: 'oct-08', type: 'hourly', date: '2026-10-23', clockIn: '09:00', clockOut: '18:00', rate: 15, note: '' },
+      { id: 'oct-09', type: 'hourly', date: '2026-10-27', clockIn: '07:00', clockOut: '18:00', rate: 15, note: '' },
+      { id: 'oct-10', type: 'hourly', date: '2026-10-28', clockIn: '10:00', clockOut: '18:00', rate: 15, note: '' },
+      { id: 'oct-11', type: 'hourly', date: '2026-10-29', clockIn: '09:00', clockOut: '22:00', rate: 15, note: '' },
+      // November 2026 — 13 hourly shifts = RM 2,205.00 (147h, 30m cut) + 3 flat gigs = RM 630.00
+      { id: 'nov-01', type: 'hourly', date: '2026-11-03', clockIn: '09:00', clockOut: '18:00', rate: 15, note: '' },
+      { id: 'nov-02', type: 'hourly', date: '2026-11-05', clockIn: '09:00', clockOut: '21:00', rate: 15, note: '' },
+      { id: 'nov-03', type: 'hourly', date: '2026-11-06', clockIn: '09:00', clockOut: '21:00', rate: 15, note: '' },
+      { id: 'nov-04', type: 'hourly', date: '2026-11-08', clockIn: '10:00', clockOut: '19:00', rate: 15, note: '' },
+      { id: 'nov-05', type: 'hourly', date: '2026-11-09', clockIn: '08:00', clockOut: '00:30', rate: 15, note: '' },
+      { id: 'nov-06', type: 'hourly', date: '2026-11-10', clockIn: '07:00', clockOut: '21:00', rate: 15, note: '' },
+      { id: 'nov-07', type: 'hourly', date: '2026-11-11', clockIn: '07:00', clockOut: '21:00', rate: 15, note: '' },
+      { id: 'nov-08', type: 'hourly', date: '2026-11-12', clockIn: '07:00', clockOut: '21:00', rate: 15, note: '' },
+      { id: 'nov-09', type: 'hourly', date: '2026-11-13', clockIn: '09:00', clockOut: '18:00', rate: 15, note: '' },
+      { id: 'nov-10', type: 'hourly', date: '2026-11-18', clockIn: '09:00', clockOut: '19:00', rate: 15, note: '' },
+      { id: 'nov-11', type: 'hourly', date: '2026-11-19', clockIn: '10:00', clockOut: '19:00', rate: 15, note: '' },
+      { id: 'nov-12', type: 'hourly', date: '2026-11-25', clockIn: '10:00', clockOut: '20:00', rate: 15, note: '' },
+      { id: 'nov-13', type: 'hourly', date: '2026-11-26', clockIn: '09:00', clockOut: '18:00', rate: 15, note: '' },
+      { id: 'gig-01', type: 'flat', date: '2026-11-22', label: 'Aaron — Pavilion', amount: 260, note: '' },
+      { id: 'gig-02', type: 'flat', date: '2026-11-27', label: 'Aaron — PJ', amount: 220, note: '' },
+      { id: 'gig-03', type: 'flat', date: '2026-11-28', label: 'Kaiyang', amount: 150, note: '' },
+      // December 2026 — 8 hourly shifts = RM 1,350.00 (90h, 30m cut)
+      { id: 'dec-01', type: 'hourly', date: '2026-12-02', clockIn: '09:00', clockOut: '19:00', rate: 15, note: '' },
+      { id: 'dec-02', type: 'hourly', date: '2026-12-03', clockIn: '08:00', clockOut: '20:00', rate: 15, note: '' },
+      { id: 'dec-03', type: 'hourly', date: '2026-12-04', clockIn: '07:30', clockOut: '22:00', rate: 15, note: '' },
+      { id: 'dec-04', type: 'hourly', date: '2026-12-05', clockIn: '08:00', clockOut: '21:00', rate: 15, note: '' },
+      { id: 'dec-05', type: 'hourly', date: '2026-12-06', clockIn: '08:00', clockOut: '22:00', rate: 15, note: '' },
+      { id: 'dec-06', type: 'hourly', date: '2026-12-10', clockIn: '09:00', clockOut: '18:00', rate: 15, note: '' },
+      { id: 'dec-07', type: 'hourly', date: '2026-12-16', clockIn: '09:00', clockOut: '18:00', rate: 15, note: '' },
+      { id: 'dec-08', type: 'hourly', date: '2026-12-17', clockIn: '09:00', clockOut: '18:00', rate: 15, note: '' }
+    ];
 
-      /* ============================================================
-         PRE-SEEDED HISTORICAL DATA (NO PAID STATUS ANYWHERE)
-         ============================================================ */
-      function getSeedEntries() {
-        return [
-          // October 2026 — 11 hourly shifts = 105h = RM 1,575.00
-          { id: 'oct-01', type: 'hourly', date: '2026-10-07', clockIn: '09:00', clockOut: '18:00', note: '' },
-          { id: 'oct-02', type: 'hourly', date: '2026-10-08', clockIn: '09:00', clockOut: '18:00', note: '' },
-          { id: 'oct-03', type: 'hourly', date: '2026-10-09', clockIn: '09:00', clockOut: '18:00', note: '' },
-          { id: 'oct-04', type: 'hourly', date: '2026-10-14', clockIn: '09:00', clockOut: '19:00', note: '' },
-          { id: 'oct-05', type: 'hourly', date: '2026-10-20', clockIn: '09:00', clockOut: '18:00', note: '' },
-          { id: 'oct-06', type: 'hourly', date: '2026-10-21', clockIn: '09:00', clockOut: '18:00', note: '' },
-          { id: 'oct-07', type: 'hourly', date: '2026-10-22', clockIn: '09:00', clockOut: '18:00', note: '' },
-          { id: 'oct-08', type: 'hourly', date: '2026-10-23', clockIn: '09:00', clockOut: '18:00', note: '' },
-          { id: 'oct-09', type: 'hourly', date: '2026-10-27', clockIn: '07:00', clockOut: '18:00', note: '' },
-          { id: 'oct-10', type: 'hourly', date: '2026-10-28', clockIn: '10:00', clockOut: '18:00', note: '' },
-          { id: 'oct-11', type: 'hourly', date: '2026-10-29', clockIn: '09:00', clockOut: '22:00', note: '' },
+    /* ============================================================
+       STATE & LOCAL CACHE
+       ============================================================ */
+    let state = {
+      shifts: structuredClone(INITIAL_SHIFTS),
+      settings: { hourlyRate: 15, monthlyGoal: 2000, startHidden: false, privacyHidden: false }
+    };
+    let activeTab = 'shifts';
+    let activeMonth = '2026-12';
+    let sortDesc = true;
+    let trendRange = '3M';
+    let trendAnchorDate = null; // null = today
+    let selectedBucketIdx = null;
+    let wdMode = 'rm';
+    let editingId = null;
+    let formType = 'hourly';
+    let toastTimer = null;
 
-          // November 2026 — 13 hourly shifts = 147h = RM 2,205.00
-          { id: 'nov-01', type: 'hourly', date: '2026-11-03', clockIn: '09:00', clockOut: '18:00', note: '' },
-          { id: 'nov-02', type: 'hourly', date: '2026-11-05', clockIn: '09:00', clockOut: '21:00', note: '' },
-          { id: 'nov-03', type: 'hourly', date: '2026-11-06', clockIn: '09:00', clockOut: '21:00', note: '' },
-          { id: 'nov-04', type: 'hourly', date: '2026-11-08', clockIn: '10:00', clockOut: '19:00', note: '' },
-          { id: 'nov-05', type: 'hourly', date: '2026-11-09', clockIn: '08:00', clockOut: '00:30', note: '' },
-          { id: 'nov-06', type: 'hourly', date: '2026-11-10', clockIn: '07:00', clockOut: '21:00', note: '' },
-          { id: 'nov-07', type: 'hourly', date: '2026-11-11', clockIn: '07:00', clockOut: '21:00', note: '' },
-          { id: 'nov-08', type: 'hourly', date: '2026-11-12', clockIn: '07:00', clockOut: '21:00', note: '' },
-          { id: 'nov-09', type: 'hourly', date: '2026-11-13', clockIn: '09:00', clockOut: '18:00', note: '' },
-          { id: 'nov-10', type: 'hourly', date: '2026-11-18', clockIn: '09:00', clockOut: '19:00', note: '' },
-          { id: 'nov-11', type: 'hourly', date: '2026-11-19', clockIn: '10:00', clockOut: '19:00', note: '' },
-          { id: 'nov-12', type: 'hourly', date: '2026-11-25', clockIn: '10:00', clockOut: '20:00', note: '' },
-          { id: 'nov-13', type: 'hourly', date: '2026-11-26', clockIn: '09:00', clockOut: '18:00', note: '' },
+    // Firebase runtime handles
+    let fb = null; // { auth, db, doc, setDoc, onSnapshot, serverTimestamp, signInWithEmailAndPassword, signOut }
+    let currentUser = null;
+    let unsubDoc = null;
+    let localPreviewMode = false;
+    let lastSyncedAt = null;
+    let syncState = 'local'; // 'synced' | 'saving' | 'offline' | 'local' | 'retry'
 
-          // November 2026 — 3 flat gigs = RM 630.00
-          { id: 'gig-01', type: 'flat', date: '2026-11-22', title: 'Aaron — Pavilion', amount: 260, note: '' },
-          { id: 'gig-02', type: 'flat', date: '2026-11-27', title: 'Aaron — PJ', amount: 220, note: '' },
-          { id: 'gig-03', type: 'flat', date: '2026-11-28', title: 'Kaiyang', amount: 150, note: '' },
+    function loadLocalCache() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed.shifts)) state.shifts = parsed.shifts;
+          if (parsed.settings) state.settings = { ...state.settings, ...parsed.settings };
+        }
+      } catch (e) {}
+      if (state.settings.startHidden) state.settings.privacyHidden = true;
+    }
 
-          // December 2026 — 8 hourly shifts = 90h = RM 1,350.00
-          { id: 'dec-01', type: 'hourly', date: '2026-12-02', clockIn: '09:00', clockOut: '19:00', note: '' },
-          { id: 'dec-02', type: 'hourly', date: '2026-12-03', clockIn: '08:00', clockOut: '20:00', note: '' },
-          { id: 'dec-03', type: 'hourly', date: '2026-12-04', clockIn: '07:30', clockOut: '22:00', note: '' },
-          { id: 'dec-04', type: 'hourly', date: '2026-12-05', clockIn: '08:00', clockOut: '21:00', note: '' },
-          { id: 'dec-05', type: 'hourly', date: '2026-12-06', clockIn: '08:00', clockOut: '22:00', note: '' },
-          { id: 'dec-06', type: 'hourly', date: '2026-12-10', clockIn: '09:00', clockOut: '18:00', note: '' },
-          { id: 'dec-07', type: 'hourly', date: '2026-12-16', clockIn: '09:00', clockOut: '18:00', note: '' },
-          { id: 'dec-08', type: 'hourly', date: '2026-12-17', clockIn: '09:00', clockOut: '18:00', note: '' },
-        ];
+    function saveLocalCache() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function setSyncUI(status, text) {
+      syncState = status;
+      const dot = document.getElementById('syncDot');
+      const lbl = document.getElementById('syncLabel');
+      dot.className = `sync-dot ${status === 'synced' ? '' : status}`;
+      lbl.textContent = text;
+      const meta = document.getElementById('accountSyncMeta');
+      if (currentUser) {
+        const t = lastSyncedAt ? `Last synced ${lastSyncedAt}` : 'Connected to Firestore';
+        meta.textContent = t;
+      } else {
+        meta.textContent = 'Data stored on this device only';
       }
+    }
 
-      /* ============================================================
-         STATE
-         ============================================================ */
-      let state = {
-        hourlyRate: DEFAULT_RATE,
-        entries: [],
-      };
-      let activeView = 'shifts';
-      let activeMonth = DEFAULT_MONTH;
-      let sortOrder = 'desc'; // 'desc' | 'asc'
-      let filterType = 'all'; // 'all' | 'hourly' | 'flat'
-      let editingId = null;
-      let formType = 'hourly';
-      let toastTimer = null;
-
-      /* ============================================================
-         UTILITIES & ROUNDING ENGINE
-         ============================================================ */
-      function escapeHtml(str) {
-        return String(str == null ? '' : str)
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;')
-          .replace(/'/g, '&#39;');
+    async function persistState() {
+      saveLocalCache();
+      if (!currentUser || !fb) return;
+      setSyncUI('saving', 'Saving…');
+      try {
+        const ref = fb.doc(fb.db, 'users', currentUser.uid);
+        await fb.setDoc(ref, {
+          shifts: state.shifts,
+          settings: state.settings,
+          updatedAt: fb.serverTimestamp(),
+          version: 1
+        }, { merge: true });
+        lastSyncedAt = new Date().toLocaleTimeString('en-MY', { hour: '2-digit', minute: '2-digit' });
+        setSyncUI('synced', 'Synced');
+      } catch (e) {
+        setSyncUI(navigator.onLine ? 'offline' : 'offline', navigator.onLine ? 'Retry sync' : 'Offline');
       }
+    }
 
-      function toMinutes(hhmm) {
-        if (!hhmm || !hhmm.includes(':')) return 0;
-        const [h, m] = hhmm.split(':').map(Number);
-        return (isNaN(h) ? 0 : h) * 60 + (isNaN(m) ? 0 : m);
-      }
+    /* ============================================================
+       ROUNDING ENGINE & FORMATTING HELPERS
+       ============================================================ */
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+    const toMin = (hhmm) => { const [h, m] = String(hhmm || '00:00').split(':').map(Number); return (h || 0) * 60 + (m || 0); };
+    const fmtHHMM = (min) => { const n = ((min % 1440) + 1440) % 1440; return `${String(Math.floor(n/60)).padStart(2,'0')}:${String(n%60).padStart(2,'0')}`; };
+    const toISO = (d) => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+    const parseISO = (iso) => { const [y, m, d] = iso.split('-').map(Number); return new Date(y, m - 1, d); };
+    const fmtDur = (m) => { const t = Math.max(0, Math.round(m)); const h = Math.floor(t/60), r = t%60; return h && r ? `${h}h ${r}m` : h ? `${h}h` : `${r}m`; };
 
-      function formatHHMM(totalMin) {
-        const norm = ((totalMin % 1440) + 1440) % 1440;
-        const h = Math.floor(norm / 60);
-        const m = norm % 60;
-        return String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0');
-      }
+    function calcShift(s) {
+      const rate = Number(s.rate ?? state.settings.hourlyRate ?? 15);
+      const rawIn = toMin(s.clockIn);
+      let rawOut = toMin(s.clockOut);
+      const overnight = rawOut <= rawIn;
+      if (overnight) rawOut += 1440;
+      const roundedIn = rawIn % 60 > 0 ? Math.ceil(rawIn / 60) * 60 : rawIn;
+      const roundedOut = Math.floor(rawOut / 60) * 60;
+      const rawMin = Math.max(0, rawOut - rawIn);
+      const payableHours = Math.max(0, (roundedOut - roundedIn) / 60);
+      const cutMinutes = Math.max(0, rawMin - payableHours * 60);
+      const cutRM = (cutMinutes / 60) * rate;
+      return { rate, rawIn, rawOut, overnight, rawMin, roundedInStr: fmtHHMM(roundedIn), roundedOutStr: fmtHHMM(roundedOut), payableHours, cutMinutes, cutRM, earning: payableHours * rate };
+    }
 
-      function calcShift(clockIn, clockOut, rate) {
-        const rawIn = toMinutes(clockIn);
-        let rawOut = toMinutes(clockOut);
-        const overnight = rawOut <= rawIn;
-        if (overnight) rawOut += 1440;
+    function fmtRM(val, dec = 2) {
+      if (state.settings.privacyHidden) return 'RM ••••';
+      const n = Number.isFinite(val) ? val : 0;
+      return 'RM ' + n.toLocaleString('en-MY', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+    }
+    const fmtRMAlways = (val, dec = 2) => 'RM ' + (Number.isFinite(val) ? val : 0).toLocaleString('en-MY', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+    const monthLabel = (ym, style = 'long') => {
+      const [y, m] = ym.split('-').map(Number);
+      const d = new Date(y, m - 1, 1);
+      if (style === 'short') return d.toLocaleDateString('en-MY', { month: 'short' });
+      if (style === 'upper') return d.toLocaleDateString('en-MY', { month: 'long', year: 'numeric' }).toUpperCase();
+      return d.toLocaleDateString('en-MY', { month: 'long', year: 'numeric' });
+    };
+    const dispDate = (iso) => parseISO(iso).toLocaleDateString('en-MY', { weekday: 'short', day: 'numeric', month: 'short' });
 
-        const roundedIn = rawIn % 60 !== 0 ? Math.ceil(rawIn / 60) * 60 : rawIn;
-        const roundedOut = Math.floor(rawOut / 60) * 60;
-        const payableMinutes = Math.max(0, roundedOut - roundedIn);
-        const payableHours = payableMinutes / 60;
-        const rawMinutes = Math.max(0, rawOut - rawIn);
-        const lostMinutes = Math.max(0, rawMinutes - payableMinutes);
-
-        return {
-          rawIn,
-          rawOut,
-          roundedIn,
-          roundedOut,
-          roundedInStr: formatHHMM(roundedIn),
-          roundedOutStr: formatHHMM(roundedOut),
-          overnight,
-          rawMinutes,
-          payableMinutes,
-          payableHours,
-          lostMinutes,
-          pay: payableHours * rate,
-          lostPay: (lostMinutes / 60) * rate,
-        };
-      }
-
-      function formatRM(val, decimals = 2) {
-        const n = isFinite(val) ? val : 0;
-        return 'RM ' + n.toLocaleString('en-MY', {
-          minimumFractionDigits: decimals,
-          maximumFractionDigits: decimals,
-        });
-      }
-
-      function splitRM(val) {
-        const fixed = (isFinite(val) ? val : 0).toLocaleString('en-MY', {
-          minimumFractionDigits: 2,
-          maximumFractionDigits: 2,
-        });
-        const [whole, cents] = fixed.split('.');
-        return { whole: 'RM ' + whole, cents: '.' + cents };
-      }
-
-      function formatDuration(mins) {
-        const total = Math.max(0, Math.round(mins));
-        const h = Math.floor(total / 60);
-        const m = total % 60;
-        if (h > 0 && m > 0) return `${h}h ${m}m`;
-        if (h > 0) return `${h}h`;
-        return `${m}m`;
-      }
-
-      function monthLabel(ym, style = 'long') {
-        const [y, m] = ym.split('-').map(Number);
-        const d = new Date(y, m - 1, 1);
-        if (style === 'short') return d.toLocaleDateString('en-MY', { month: 'short' });
-        if (style === 'badge') return d.toLocaleDateString('en-MY', { month: 'long', year: 'numeric' }).toUpperCase();
-        return d.toLocaleDateString('en-MY', { month: 'long', year: 'numeric' });
-      }
-
-      function formatDisplayDate(iso) {
-        const [y, m, d] = iso.split('-').map(Number);
-        return new Date(y, m - 1, d).toLocaleDateString('en-MY', {
-          weekday: 'short',
-          day: 'numeric',
-          month: 'short',
-          year: 'numeric',
-        });
-      }
-
-      function monthTheme(ym) {
-        const m = parseInt(ym.split('-')[1], 10);
-        if (m === 10) return 'theme-sage';
-        if (m === 11) return 'theme-midnight';
-        if (m === 12) return 'theme-cerulean';
-        return 'theme-dusk';
-      }
-
-      function loadState() {
-        try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          if (raw) {
-            const parsed = JSON.parse(raw);
-            if (parsed && Array.isArray(parsed.entries)) {
-              state.entries = parsed.entries;
-              state.hourlyRate = isFinite(Number(parsed.hourlyRate)) ? Number(parsed.hourlyRate) : DEFAULT_RATE;
-              return;
-            }
-          }
-        } catch (e) {}
-        state.entries = getSeedEntries();
-        state.hourlyRate = DEFAULT_RATE;
-        saveState();
-      }
-
-      function saveState() {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        } catch (e) {}
-      }
-
-      function getAllMonths() {
-        const set = new Set(['2026-10', '2026-11', '2026-12', activeMonth]);
-        state.entries.forEach((e) => {
-          if (e.date && e.date.length >= 7) set.add(e.date.slice(0, 7));
-        });
-        return Array.from(set).sort();
-      }
-
-      function summarizeEntries(list) {
-        let hourlyPay = 0;
-        let flatPay = 0;
-        let hourlyHours = 0;
-        let hourlyCount = 0;
-        let flatCount = 0;
-        let lostMinutes = 0;
-        let lostPay = 0;
-
-        list.forEach((e) => {
-          if (e.type === 'hourly') {
-            const c = calcShift(e.clockIn, e.clockOut, state.hourlyRate);
-            hourlyPay += c.pay;
-            hourlyHours += c.payableHours;
-            hourlyCount += 1;
-            lostMinutes += c.lostMinutes;
-            lostPay += c.lostPay;
-          } else {
-            flatPay += Number(e.amount) || 0;
-            flatCount += 1;
-          }
-        });
-
-        return {
-          hourlyPay,
-          flatPay,
-          totalPay: hourlyPay + flatPay,
-          hourlyHours,
-          hourlyCount,
-          flatCount,
-          totalCount: hourlyCount + flatCount,
-          lostMinutes,
-          lostPay,
-        };
-      }
-
-      /* ============================================================
-         TOAST & CLIPBOARD & CSV
-         ============================================================ */
-      function showToast(msg) {
-        const el = document.getElementById('toast');
-        el.textContent = msg;
-        el.classList.add('show');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => el.classList.remove('show'), 2100);
-      }
-
-      function copyText(text, successMsg) {
-        const fallback = () => {
-          const ta = document.createElement('textarea');
-          ta.value = text;
-          ta.style.position = 'fixed';
-          ta.style.opacity = '0';
-          document.body.appendChild(ta);
-          ta.select();
-          try {
-            document.execCommand('copy');
-            showToast(successMsg);
-          } catch (e) {
-            showToast('Unable to copy');
-          }
-          document.body.removeChild(ta);
-        };
-
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(fallback);
+    function summarize(list) {
+      let hourlyPay = 0, flatPay = 0, hrs = 0, rawMin = 0, cutMin = 0, cutRM = 0, hCount = 0, fCount = 0;
+      list.forEach((s) => {
+        if (s.type === 'hourly') {
+          const c = calcShift(s);
+          hourlyPay += c.earning; hrs += c.payableHours; rawMin += c.rawMin; cutMin += c.cutMinutes; cutRM += c.cutRM; hCount++;
         } else {
-          fallback();
+          flatPay += Number(s.amount) || 0; fCount++;
         }
+      });
+      const effRate = rawMin > 0 ? hourlyPay / (rawMin / 60) : state.settings.hourlyRate;
+      return { hourlyPay, flatPay, total: hourlyPay + flatPay, hrs, rawMin, cutMin, cutRM, hCount, fCount, count: hCount + fCount, effRate };
+    }
+
+    function allMonths() {
+      const set = new Set([activeMonth]);
+      state.shifts.forEach((s) => { if (s.date?.length >= 7) set.add(s.date.slice(0, 7)); });
+      return Array.from(set).sort();
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove('show'), 2100);
+    }
+
+    function eyeSvg(hidden) {
+      return hidden
+        ? `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M17.94 17.94A10.94 10.94 0 0 1 12 20c-7 0-11-8-11-8a21.8 21.8 0 0 1 5.06-5.94"/><path d="M9.9 4.24A10.94 10.94 0 0 1 12 4c7 0 11 8 11 8a21.8 21.8 0 0 1-2.16 3.19"/><path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/><path d="M1 1l22 22"/></svg>`
+        : `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8Z"/><circle cx="12" cy="12" r="3"/></svg>`;
+    }
+
+    function updateEyeIcons() {
+      const h = !!state.settings.privacyHidden;
+      document.querySelectorAll('[data-toggle-privacy]').forEach((b) => { b.innerHTML = eyeSvg(h); });
+      document.getElementById('togglePrivacySwitch').checked = h;
+      document.getElementById('toggleStartHiddenSwitch').checked = !!state.settings.startHidden;
+    }
+
+    /* ============================================================
+       RENDER: SHIFTS TAB
+       ============================================================ */
+    function renderShifts() {
+      const months = allMonths();
+      document.getElementById('monthPills').innerHTML = months.map((ym) =>
+        `<button type="button" class="month-pill ${ym === activeMonth ? 'active' : ''}" data-month="${ym}">${monthLabel(ym, 'short')}</button>`
+      ).join('');
+      const list = state.shifts.filter((s) => s.date.startsWith(activeMonth));
+      const sum = summarize(list);
+      document.getElementById('shiftsHeroEyebrow').textContent = monthLabel(activeMonth, 'upper');
+      document.getElementById('shiftsHeroCountPill').textContent = `${sum.count} ${sum.count === 1 ? 'entry' : 'entries'}`;
+      document.getElementById('shiftsHeroTotal').textContent = fmtRM(sum.total);
+      document.getElementById('shiftsHeroSplit').textContent = sum.fCount > 0
+        ? `Hourly ${fmtRM(sum.hourlyPay)} · Flat ${fmtRM(sum.flatPay)}`
+        : `Hourly ${fmtRM(sum.hourlyPay)} · 0 flat gigs`;
+      document.getElementById('statHrs').textContent = `${sum.hrs}h`;
+      document.getElementById('statShifts').textContent = `${sum.hCount}`;
+      document.getElementById('statCut').textContent = sum.cutMin > 0 ? `${fmtDur(sum.cutMin)}` : '0m';
+      document.getElementById('sortShiftsBtn').textContent = sortDesc ? 'Newest ↓' : 'Earliest ↑';
+
+      const sorted = [...list].sort((a, b) => sortDesc ? b.date.localeCompare(a.date) : a.date.localeCompare(b.date));
+      const el = document.getElementById('shiftsList');
+      if (!sorted.length) {
+        el.innerHTML = `<div class="glass-card card-pad" style="text-align:center;"><p class="serif" style="font-size:24px;color:#fff;">No entries</p><p style="font-size:12px;color:var(--text-muted);margin-top:4px;">Tap the floating white + button to log a shift.</p></div>`;
+        return;
       }
+      el.innerHTML = sorted.map((s) => renderShiftCard(s)).join('');
+    }
 
-      function copyMonthSummary() {
-        const list = state.entries
-          .filter((e) => e.date.startsWith(activeMonth))
-          .sort((a, b) => a.date.localeCompare(b.date));
-        if (!list.length) {
-          showToast('No entries in this month');
-          return;
-        }
-        const s = summarizeEntries(list);
-        const rateStr = Number.isInteger(state.hourlyRate) ? state.hourlyRate : state.hourlyRate.toFixed(2);
-        const lines = [`ShiftPay — ${monthLabel(activeMonth)} (RM ${rateStr}/h)`];
-
-        const hourlyItems = list.filter((e) => e.type === 'hourly');
-        if (hourlyItems.length) {
-          lines.push('', 'Hourly Shifts:');
-          hourlyItems.forEach((e) => {
-            const c = calcShift(e.clockIn, e.clockOut, state.hourlyRate);
-            const cutStr = c.lostMinutes > 0 ? ` [${formatDuration(c.lostMinutes)} cut]` : '';
-            lines.push(`• ${e.date}  ${e.clockIn}–${e.clockOut} (${c.payableHours}h) = ${formatRM(c.pay)}${cutStr}`);
-          });
-          lines.push(`Subtotal Hourly: ${formatRM(s.hourlyPay)} (${s.hourlyHours} hrs)`);
-        }
-
-        const flatItems = list.filter((e) => e.type === 'flat');
-        if (flatItems.length) {
-          lines.push('', 'Flat Gigs:');
-          flatItems.forEach((e) => {
-            lines.push(`• ${e.date}  ${e.title} = ${formatRM(Number(e.amount) || 0)}`);
-          });
-          lines.push(`Subtotal Gigs: ${formatRM(s.flatPay)}`);
-        }
-
-        lines.push('', `Total Earnings: ${formatRM(s.totalPay)}`);
-        if (s.lostMinutes > 0) {
-          lines.push(`Rounding Loss: ${formatDuration(s.lostMinutes)} (${formatRM(s.lostPay)})`);
-        }
-
-        copyText(lines.join('\n'), 'Summary copied');
-      }
-
-      function csvEscape(val) {
-        const str = String(val == null ? '' : val);
-        return /[",\n\r]/.test(str) ? `"${str.replace(/"/g, '""')}"` : str;
-      }
-
-      function exportCSV() {
-        if (!state.entries.length) {
-          showToast('No records to export');
-          return;
-        }
-        const sorted = [...state.entries].sort((a, b) => a.date.localeCompare(b.date));
-        const header = 'Date,Month,Type,Title/Note,Raw Clock In,Raw Clock Out,Overnight,Rounded In,Rounded Out,Payable Hours,Cut Minutes,Rate (RM),Amount (RM)';
-        const rows = sorted.map((e) => {
-          const m = e.date.slice(0, 7);
-          if (e.type === 'hourly') {
-            const c = calcShift(e.clockIn, e.clockOut, state.hourlyRate);
-            return [
-              e.date, m, 'Hourly Shift', e.note || '',
-              e.clockIn, e.clockOut, c.overnight ? 'Yes' : 'No',
-              c.roundedInStr, c.roundedOutStr, c.payableHours,
-              c.lostMinutes, state.hourlyRate.toFixed(2), c.pay.toFixed(2),
-            ].map(csvEscape).join(',');
-          }
-          const titleNote = e.note ? `${e.title} (${e.note})` : e.title;
-          return [
-            e.date, m, 'Flat Gig', titleNote,
-            '', '', 'No', '', '', '', '0', '', (Number(e.amount) || 0).toFixed(2),
-          ].map(csvEscape).join(',');
-        });
-
-        const csv = '\uFEFF' + [header, ...rows].join('\n');
-        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `ShiftPay_Ledger.csv`;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-        showToast('CSV exported');
-      }
-
-      /* ============================================================
-         RENDERING
-         ============================================================ */
-      function renderHeader() {
-        const clean = Number.isInteger(state.hourlyRate) ? state.hourlyRate : state.hourlyRate.toFixed(2);
-        document.getElementById('headerRateLabel').textContent = `RM ${clean}/h`;
-      }
-
-      function renderShiftsView() {
-        const months = getAllMonths();
-        const pillsEl = document.getElementById('monthPills');
-        pillsEl.innerHTML = months.map((ym) => `
-          <button type="button" class="month-pill ${ym === activeMonth ? 'active' : ''}" data-month="${ym}">
-            ${monthLabel(ym, 'short')}
-          </button>
-        `).join('');
-        document.getElementById('monthPickerInput').value = activeMonth;
-
-        const monthEntries = state.entries.filter((e) => e.date.startsWith(activeMonth));
-        const s = summarizeEntries(monthEntries);
-
-        // Hero Card
-        const heroCard = document.getElementById('heroCard');
-        heroCard.className = `hero-card ${monthTheme(activeMonth)}`;
-        document.getElementById('heroMonthBadge').textContent = monthLabel(activeMonth, 'badge');
-        document.getElementById('heroMetaRight').textContent =
-          s.flatCount > 0
-            ? `${s.totalCount} entries · ${s.hourlyHours} hrs`
-            : `${s.hourlyCount} shifts · ${s.hourlyHours} hrs`;
-
-        const amt = splitRM(s.totalPay);
-        document.getElementById('heroTotalAmount').innerHTML = `${amt.whole}<span class="hero-cents">${amt.cents}</span>`;
-        document.getElementById('heroSubtitle').textContent =
-          s.flatCount > 0
-            ? `Hourly ${formatRM(s.hourlyPay)} · Flat gigs ${formatRM(s.flatPay)}`
-            : `Hourly ${formatRM(s.hourlyPay)} · 0 flat gigs`;
-
-        // Sparkle Insight
-        const insightEl = document.getElementById('heroInsightText');
-        const mName = monthLabel(activeMonth).split(' ')[0];
-        if (s.totalCount === 0) {
-          insightEl.innerHTML = `No shifts recorded yet for <em>${escapeHtml(mName)}</em>.`;
-        } else if (s.lostMinutes > 0) {
-          insightEl.innerHTML = `Strict rounding trimmed <em>${formatDuration(s.lostMinutes)}</em> (${formatRM(s.lostPay)}) across your ${escapeHtml(mName)} shifts.`;
-        } else {
-          insightEl.innerHTML = `Zero minutes lost to rounding in <em>${escapeHtml(mName)}</em>.`;
-        }
-
-        // Filter Chips (only show if flat gigs exist in month)
-        const filterWrap = document.getElementById('filterChips');
-        if (s.flatCount > 0) {
-          filterWrap.innerHTML = ['all', 'hourly', 'flat'].map((f) => {
-            const lbl = f === 'all' ? 'All' : f === 'hourly' ? 'Hourly' : 'Gigs';
-            return `<button type="button" class="mini-chip ${filterType === f ? 'active' : ''}" data-filter="${f}">${lbl}</button>`;
-          }).join('');
-        } else {
-          filterType = 'all';
-          filterWrap.innerHTML = '';
-        }
-
-        document.getElementById('sortToggleBtn').textContent = sortOrder === 'desc' ? 'Newest ↓' : 'Earliest ↑';
-
-        // Filtered & Sorted Feed
-        let display = monthEntries.filter((e) => filterType === 'all' || e.type === filterType);
-        display.sort((a, b) => sortOrder === 'desc' ? b.date.localeCompare(a.date) : a.date.localeCompare(b.date));
-
-        const listEl = document.getElementById('shiftList');
-        if (!display.length) {
-          listEl.innerHTML = `
-            <div class="empty-card">
-              <p class="serif" style="font-size:26px;color:#fff;margin-bottom:6px;">Quiet month</p>
-              <p style="font-size:12.5px;color:var(--text-muted);line-height:1.45;">
-                Tap the floating white <strong style="color:#fff;">+</strong> button below to log your first shift or flat gig.
-              </p>
-            </div>
-          `;
-          return;
-        }
-
-        listEl.innerHTML = display.map((e) => renderShiftCard(e)).join('');
-      }
-
-      function renderShiftCard(e) {
-        if (e.type === 'hourly') {
-          const c = calcShift(e.clockIn, e.clockOut, state.hourlyRate);
-          const hasCut = c.lostMinutes > 0;
-          const badge = hasCut
-            ? `<span class="card-pill cut">CUT −${escapeHtml(formatDuration(c.lostMinutes)).toUpperCase()}</span>`
-            : `<span class="card-pill">SHIFT</span>`;
-          const convLine = `${c.roundedInStr} → ${c.roundedOutStr} · ${c.payableHours}h payable${c.overnight ? ' · Overnight' : ''}`;
-          const noteHtml = e.note ? `<p class="shift-note">${escapeHtml(e.note)}</p>` : '';
-          return `
-            <article class="shift-card ${hasCut ? 'is-cut' : ''}" data-edit-id="${escapeHtml(e.id)}">
-              <div class="card-top">
-                ${badge}
-                <span class="card-meta tabular">${escapeHtml(formatDisplayDate(e.date))}</span>
-              </div>
-              <div class="shift-main">
-                <div class="shift-left">
-                  <h4 class="shift-title tabular">${escapeHtml(e.clockIn)} – ${escapeHtml(e.clockOut)}</h4>
-                  <p class="shift-sub tabular">${convLine}</p>
-                  ${noteHtml}
-                </div>
-                <div class="shift-amount tabular">${formatRM(c.pay, c.pay % 1 === 0 ? 0 : 2)}</div>
-              </div>
-            </article>
-          `;
-        }
-
-        const noteHtml = e.note ? `<p class="shift-note">${escapeHtml(e.note)}</p>` : '';
+    function renderShiftCard(s) {
+      if (s.type === 'hourly') {
+        const c = calcShift(s);
+        const badges = [];
+        if (c.overnight) badges.push('<span class="pill-badge">+1d</span>');
+        if (c.cutMinutes > 0) badges.push(`<span class="pill-badge cut">Cut ${fmtDur(c.cutMinutes)}</span>`);
+        else badges.push('<span class="pill-badge">Hourly</span>');
         return `
-          <article class="shift-card is-gig" data-edit-id="${escapeHtml(e.id)}">
-            <div class="card-top">
-              <span class="card-pill gig">FLAT GIG</span>
-              <span class="card-meta tabular">${escapeHtml(formatDisplayDate(e.date))}</span>
+          <article class="shift-item ${c.cutMinutes > 0 ? 'is-cut' : ''}" data-edit-id="${esc(s.id)}">
+            <div class="shift-top">
+              <div style="display:flex;gap:5px;flex-wrap:wrap;">${badges.join('')}</div>
+              <span class="card-eyebrow tabular">${esc(dispDate(s.date))}</span>
             </div>
-            <div class="shift-main">
-              <div class="shift-left">
-                <h4 class="shift-title">${escapeHtml(e.title)}</h4>
-                <p class="shift-sub">Fixed rate · No rounding</p>
-                ${noteHtml}
+            <div class="shift-body">
+              <div>
+                <div class="shift-title tabular">${esc(s.clockIn)} – ${esc(s.clockOut)}</div>
+                <div class="shift-sub tabular">${c.roundedInStr} → ${c.roundedOutStr} · ${c.payableHours}h payable${s.note ? ` · ${esc(s.note)}` : ''}</div>
               </div>
-              <div class="shift-amount tabular">${formatRM(Number(e.amount) || 0, (Number(e.amount) || 0) % 1 === 0 ? 0 : 2)}</div>
+              <div class="shift-amt tabular">${fmtRM(c.earning, c.earning % 1 === 0 ? 0 : 2)}</div>
             </div>
-          </article>
-        `;
+          </article>`;
       }
-
-      function renderArchiveView() {
-        const months = getAllMonths();
-        const carousel = document.getElementById('storyCarousel');
-        const monthStats = months.map((ym) => {
-          const list = state.entries.filter((e) => e.date.startsWith(ym));
-          return { ym, ...summarizeEntries(list) };
-        });
-
-        carousel.innerHTML = monthStats.map((ms) => `
-          <div class="story-card ${monthTheme(ms.ym)}" data-jump-month="${ms.ym}">
-            <div class="blob blob-a" style="width:110px;height:110px;top:-20px;right:-20px;background:rgba(218,236,246,0.4);filter:blur(24px);"></div>
-            <div class="grain-layer"></div>
-            <div class="hero-scrim"></div>
-            <div class="card-top">
-              <span class="card-pill" style="font-size:8.5px;padding:3px 8px;">MONTH</span>
-            </div>
-            <div class="card-bottom">
-              <p class="story-title">${monthLabel(ms.ym, 'short').toUpperCase()}</p>
-              <p class="story-meta tabular">${ms.totalCount} ${ms.totalCount === 1 ? 'entry' : 'entries'}</p>
-              <p class="story-amt tabular">${formatRM(ms.totalPay, 0)}</p>
-            </div>
+      return `
+        <article class="shift-item is-gig" data-edit-id="${esc(s.id)}">
+          <div class="shift-top">
+            <span class="pill-badge gig">Flat gig</span>
+            <span class="card-eyebrow tabular">${esc(dispDate(s.date))}</span>
           </div>
-        `).join('');
-
-        const all = summarizeEntries(state.entries);
-        const amt = splitRM(all.totalPay);
-        document.getElementById('archiveTotalAmount').innerHTML = `${amt.whole}<span class="hero-cents">${amt.cents}</span>`;
-        document.getElementById('archiveSubtitle').textContent =
-          `${all.hourlyHours} payable hours · ${all.hourlyCount} shifts · ${all.flatCount} flat gigs`;
-
-        document.getElementById('bkHourly').textContent = formatRM(all.hourlyPay);
-        document.getElementById('bkFlat').textContent = formatRM(all.flatPay);
-        document.getElementById('bkAvg').textContent = formatRM(all.hourlyCount ? all.hourlyPay / all.hourlyCount : 0);
-        document.getElementById('bkLoss').textContent = `${formatDuration(all.lostMinutes)} · ${formatRM(all.lostPay)}`;
-
-        const maxTotal = Math.max(1, ...monthStats.map((m) => m.totalPay));
-        document.getElementById('archiveBars').innerHTML = monthStats.map((ms) => `
-          <div class="bar-row">
-            <span style="color:var(--text-muted);">${monthLabel(ms.ym, 'short')}</span>
-            <div class="bar-track">
-              <div class="bar-fill" style="width:${(ms.totalPay / maxTotal) * 100}%;"></div>
+          <div class="shift-body">
+            <div>
+              <div class="shift-title">${esc(s.label || s.title || 'Flat Gig')}</div>
+              <div class="shift-sub">Fixed rate${s.note ? ` · ${esc(s.note)}` : ''}</div>
             </div>
-            <span class="tabular" style="text-align:right;color:#fff;font-weight:500;">${formatRM(ms.totalPay, 0)}</span>
+            <div class="shift-amt tabular">${fmtRM(Number(s.amount) || 0, (Number(s.amount) || 0) % 1 === 0 ? 0 : 2)}</div>
           </div>
-        `).join('');
-      }
+        </article>`;
+    }
 
-      function renderCutsView() {
-        const all = summarizeEntries(state.entries);
-        const monthSum = summarizeEntries(state.entries.filter((e) => e.date.startsWith(activeMonth)));
+    /* ============================================================
+       RENDER: TRENDS TAB (ALL 6 CARDS + 7D / 1M / 3M / 6M / 1Y / All)
+       ============================================================ */
+    function getRangeWindow() {
+      const today = trendAnchorDate ? parseISO(trendAnchorDate) : new Date();
+      today.setHours(0, 0, 0, 0);
+      const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
 
-        const amt = splitRM(all.lostPay);
-        document.getElementById('cutsTotalAmount').innerHTML = `${amt.whole}<span class="hero-cents">${amt.cents}</span>`;
-        document.getElementById('cutsActiveMonthMeta').textContent = `${monthLabel(activeMonth, 'short')}: ${formatDuration(monthSum.lostMinutes)}`;
-        document.getElementById('cutsTotalSub').textContent =
-          `${formatDuration(all.lostMinutes)} trimmed across all shifts · In ↑ · Out ↓`;
-
-        const affected = state.entries
-          .filter((e) => e.type === 'hourly')
-          .map((e) => ({ entry: e, calc: calcShift(e.clockIn, e.clockOut, state.hourlyRate) }))
-          .filter((x) => x.calc.lostMinutes > 0)
-          .sort((a, b) => b.entry.date.localeCompare(a.entry.date));
-
-        document.getElementById('affectedCount').textContent = `${affected.length} ${affected.length === 1 ? 'shift' : 'shifts'}`;
-
-        const listEl = document.getElementById('affectedList');
-        if (!affected.length) {
-          listEl.innerHTML = `<div class="empty-card"><p style="font-size:13px;color:var(--text-muted);">No shifts lost minutes to rounding yet.</p></div>`;
-        } else {
-          listEl.innerHTML = affected.map(({ entry, calc }) => `
-            <article class="shift-card is-cut" data-edit-id="${escapeHtml(entry.id)}">
-              <div class="card-top">
-                <span class="card-pill cut">−${escapeHtml(formatDuration(calc.lostMinutes)).toUpperCase()}</span>
-                <span class="card-meta tabular">${escapeHtml(formatDisplayDate(entry.date))}</span>
-              </div>
-              <div class="shift-main">
-                <div class="shift-left">
-                  <h4 class="shift-title tabular">${escapeHtml(entry.clockIn)} – ${escapeHtml(entry.clockOut)}</h4>
-                  <p class="shift-sub tabular">Converted to ${calc.roundedInStr} → ${calc.roundedOutStr} · ${calc.payableHours}h payable</p>
-                </div>
-                <div class="shift-amount tabular" style="color:var(--cut-tint);">−${formatRM(calc.lostPay)}</div>
-              </div>
-            </article>
-          `).join('');
-        }
-        updateSimulator();
-      }
-
-      function updateSimulator() {
-        const c = calcShift(document.getElementById('simIn').value || '09:05', document.getElementById('simOut').value || '18:45', state.hourlyRate);
-        document.getElementById('simRange').textContent = `${c.roundedInStr} → ${c.roundedOutStr}${c.overnight ? ' (+1d)' : ''}`;
-        document.getElementById('simPay').textContent = formatRM(c.pay);
-        document.getElementById('simHrs').textContent = `${c.payableHours} ${c.payableHours === 1 ? 'hr' : 'hrs'} payable`;
-        const lossEl = document.getElementById('simLoss');
-        if (c.lostMinutes > 0) {
-          lossEl.textContent = `−${formatDuration(c.lostMinutes)} · −${formatRM(c.lostPay)}`;
-          lossEl.style.color = 'var(--cut-tint)';
-        } else {
-          lossEl.textContent = 'No rounding loss';
-          lossEl.style.color = 'var(--cerulean-fog)';
-        }
-      }
-
-      function renderAll() {
-        renderHeader();
-        renderShiftsView();
-        renderArchiveView();
-        renderCutsView();
-      }
-
-      /* ============================================================
-         NAVIGATION & SHEETS
-         ============================================================ */
-      function switchView(view) {
-        activeView = view;
-        document.querySelectorAll('.view').forEach((v) => v.classList.remove('active'));
-        document.getElementById(`view-${view}`).classList.add('active');
-        document.querySelectorAll('.dock-btn[data-view]').forEach((b) => {
-          b.classList.toggle('active', b.dataset.view === view);
+      if (trendRange === '7D') {
+        const start = addDays(today, -6);
+        const prevStart = addDays(start, -7), prevEnd = addDays(start, -1);
+        const buckets = Array.from({ length: 7 }, (_, i) => {
+          const d = addDays(start, i);
+          const iso = toISO(d);
+          return { label: d.toLocaleDateString('en-MY', { weekday: 'narrow' }) + ' ' + d.getDate(), full: dispDate(iso), items: state.shifts.filter((s) => s.date === iso) };
         });
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return {
+          start: toISO(start), end: toISO(today), prevStart: toISO(prevStart), prevEnd: toISO(prevEnd),
+          spanLabel: `${start.toLocaleDateString('en-MY', { month: 'short', day: 'numeric' })} – ${today.toLocaleDateString('en-MY', { month: 'short', day: 'numeric', year: 'numeric' })}`,
+          avgUnit: 'day', avgDiv: 7, buckets
+        };
       }
-
-      function setFormType(type) {
-        formType = type;
-        const isH = type === 'hourly';
-        document.getElementById('segHourly').classList.toggle('active', isH);
-        document.getElementById('segFlat').classList.toggle('active', !isH);
-        document.getElementById('hourlyFields').classList.toggle('hidden', !isH);
-        document.getElementById('flatFields').classList.toggle('hidden', isH);
-        document.getElementById('saveEntryBtn').textContent = editingId
-          ? (isH ? 'Update Shift' : 'Update Gig')
-          : (isH ? 'Save Shift' : 'Save Gig');
+      if (trendRange === '1M') {
+        const start = addDays(today, -29);
+        const prevStart = addDays(start, -30), prevEnd = addDays(start, -1);
+        const buckets = Array.from({ length: 5 }, (_, i) => {
+          const bStart = addDays(start, i * 6);
+          const bEnd = i === 4 ? today : addDays(bStart, 5);
+          const sIso = toISO(bStart), eIso = toISO(bEnd);
+          return { label: `${bStart.getDate()}/${bStart.getMonth()+1}`, full: `${bStart.toLocaleDateString('en-MY',{month:'short',day:'numeric'})}–${bEnd.toLocaleDateString('en-MY',{month:'short',day:'numeric'})}`, items: state.shifts.filter((s) => s.date >= sIso && s.date <= eIso) };
+        });
+        return {
+          start: toISO(start), end: toISO(today), prevStart: toISO(prevStart), prevEnd: toISO(prevEnd),
+          spanLabel: `${start.toLocaleDateString('en-MY', { month: 'short', day: 'numeric' })} – ${today.toLocaleDateString('en-MY', { month: 'short', day: 'numeric', year: 'numeric' })}`,
+          avgUnit: 'day', avgDiv: 30, buckets
+        };
       }
-
-      function updateFormPreview() {
-        const c = calcShift(
-          document.getElementById('entryClockIn').value || '09:00',
-          document.getElementById('entryClockOut').value || '18:00',
-          state.hourlyRate
-        );
-        document.getElementById('prevOvernight').classList.toggle('hidden', !c.overnight);
-        document.getElementById('prevRange').textContent = `${c.roundedInStr} → ${c.roundedOutStr}`;
-        document.getElementById('prevPay').textContent = formatRM(c.pay);
-        document.getElementById('prevHrs').textContent = `${c.payableHours} ${c.payableHours === 1 ? 'hr' : 'hrs'} payable`;
-
-        const pill = document.getElementById('prevCutPill');
-        const lossTxt = document.getElementById('prevLossText');
-        if (c.lostMinutes > 0) {
-          pill.textContent = `CUT −${formatDuration(c.lostMinutes).toUpperCase()}`;
-          pill.classList.add('cut');
-          lossTxt.textContent = `−${formatRM(c.lostPay)} trimmed by rounding`;
-          lossTxt.style.color = 'var(--cut-tint)';
-        } else {
-          pill.textContent = 'NO CUT';
-          pill.classList.remove('cut');
-          lossTxt.textContent = 'Whole hours matched';
-          lossTxt.style.color = 'var(--text-muted)';
+      const monthsCount = trendRange === '3M' ? 3 : trendRange === '6M' ? 6 : trendRange === '1Y' ? 12 : null;
+      let yms = [];
+      if (monthsCount) {
+        for (let i = monthsCount - 1; i >= 0; i--) {
+          const d = new Date(today.getFullYear(), today.getMonth() - i, 1);
+          yms.push(`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`);
         }
+      } else {
+        yms = allMonths();
+      }
+      const buckets = yms.map((ym) => ({ label: monthLabel(ym, 'short'), full: monthLabel(ym), ym, items: state.shifts.filter((s) => s.date.startsWith(ym)) }));
+      const startYM = yms[0], endYM = yms[yms.length - 1];
+      const [sy, sm] = startYM.split('-').map(Number);
+      const prevStartD = new Date(sy, sm - 1 - yms.length, 1);
+      const prevEndD = new Date(sy, sm - 1, 0);
+      return {
+        start: `${startYM}-01`, end: `${endYM}-31`, prevStart: toISO(prevStartD), prevEnd: toISO(prevEndD),
+        spanLabel: `${monthLabel(startYM, 'short')} – ${monthLabel(endYM)}`,
+        avgUnit: 'month', avgDiv: Math.max(1, yms.length), buckets
+      };
+    }
+
+    function renderTrends() {
+      document.querySelectorAll('#trendRangePills .range-pill').forEach((p) => {
+        p.classList.toggle('active', p.dataset.range === trendRange);
+      });
+      const win = getRangeWindow();
+      const inRange = state.shifts.filter((s) => s.date >= win.start && s.date <= win.end);
+      const prevRange = state.shifts.filter((s) => s.date >= win.prevStart && s.date <= win.prevEnd);
+      const sum = summarize(inRange);
+      const prevSum = summarize(prevRange);
+
+      document.getElementById('trendDateSpan').textContent = win.spanLabel;
+      document.getElementById('trendHeroTotal').textContent = fmtRM(sum.total);
+      document.getElementById('trendHeroAvg').textContent = `${fmtRM(sum.total / win.avgDiv)} / ${win.avgUnit} average`;
+
+      const deltaBadge = document.getElementById('trendDeltaBadge');
+      if (prevSum.total > 0) {
+        const pct = ((sum.total - prevSum.total) / prevSum.total) * 100;
+        const hPct = prevSum.hourlyPay > 0 ? ((sum.hourlyPay - prevSum.hourlyPay) / prevSum.hourlyPay) * 100 : null;
+        deltaBadge.textContent = `${pct >= 0 ? '+' : ''}${Math.round(pct)}%${hPct !== null ? ` (${hPct >= 0 ? '+' : ''}${Math.round(hPct)}% hrly)` : ''}`;
+      } else {
+        deltaBadge.textContent = 'No prior period';
       }
 
-      function openEntrySheet({ editId = null, prefillIn = null, prefillOut = null } = {}) {
-        editingId = editId;
-        document.getElementById('deleteInitBtn').classList.remove('hidden');
-        document.getElementById('deleteConfirmRow').classList.add('hidden');
+      // 7D empty helper pill
+      const emptyAct = document.getElementById('trendEmptyAction');
+      emptyAct.classList.toggle('hidden', !(trendRange === '7D' && inRange.length === 0 && state.shifts.length > 0 && !trendAnchorDate));
 
-        if (editId) {
-          const item = state.entries.find((x) => x.id === editId);
-          if (!item) return;
-          document.getElementById('entrySheetTitle').textContent = 'Edit entry';
-          document.getElementById('deleteArea').classList.remove('hidden');
-          document.getElementById('entryDate').value = item.date;
-          if (item.type === 'hourly') {
-            setFormType('hourly');
-            document.getElementById('entryClockIn').value = item.clockIn;
-            document.getElementById('entryClockOut').value = item.clockOut;
-            document.getElementById('entryNote').value = item.note || '';
-          } else {
-            setFormType('flat');
-            document.getElementById('gigTitle').value = item.title;
-            document.getElementById('gigAmount').value = item.amount;
-            document.getElementById('gigNote').value = item.note || '';
-          }
-        } else {
-          document.getElementById('entrySheetTitle').textContent = 'New entry';
-          document.getElementById('deleteArea').classList.add('hidden');
+      // Stacked Bar Chart
+      const bStats = win.buckets.map((b) => ({ ...b, s: summarize(b.items) }));
+      const maxTot = Math.max(1, ...bStats.map((b) => b.s.total));
+      if (selectedBucketIdx === null || selectedBucketIdx >= bStats.length) selectedBucketIdx = bStats.length - 1;
+
+      document.getElementById('trendChartStage').innerHTML = bStats.map((b, i) => {
+        const hPct = (b.s.hourlyPay / maxTot) * 100;
+        const fPct = (b.s.flatPay / maxTot) * 100;
+        return `
+          <div class="chart-col ${i === selectedBucketIdx ? 'selected' : ''}" data-bucket-idx="${i}">
+            <div class="chart-bar-wrap">
+              <div class="bar-seg-flat" style="height:${fPct}%"></div>
+              <div class="bar-seg-hourly" style="height:${hPct}%"></div>
+            </div>
+            <span class="chart-lbl tabular">${esc(b.label)}</span>
+          </div>`;
+      }).join('');
+
+      const sel = bStats[selectedBucketIdx] || { full: '—', s: summarize([]) };
+      document.getElementById('trendTooltip').innerHTML = `
+        <div>
+          <div style="font-weight:600;color:#fff;">${esc(sel.full)}</div>
+          <div style="font-size:10.5px;color:var(--text-muted);margin-top:2px;">${sel.s.hrs}h · ${sel.s.hCount} shifts${sel.s.cutMin ? ` · ${fmtDur(sel.s.cutMin)} cut` : ''}</div>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-weight:600;color:#fff;">${fmtRM(sel.s.total)}</div>
+          <div style="font-size:10.5px;color:var(--cerulean);margin-top:2px;">H ${fmtRM(sel.s.hourlyPay, 0)} · F ${fmtRM(sel.s.flatPay, 0)}</div>
+        </div>`;
+
+      // Income Mix & Clients
+      const hShare = sum.total > 0 ? (sum.hourlyPay / sum.total) * 100 : 0;
+      const fShare = sum.total > 0 ? (sum.flatPay / sum.total) * 100 : 0;
+      document.getElementById('mixHourlyBar').style.width = `${hShare}%`;
+      document.getElementById('mixFlatBar').style.width = `${fShare}%`;
+      document.getElementById('mixHourlyText').textContent = `Hourly ${hShare.toFixed(1)}% (${fmtRM(sum.hourlyPay, 0)})`;
+      document.getElementById('mixFlatText').textContent = `Flat ${fShare.toFixed(1)}% (${fmtRM(sum.flatPay, 0)})`;
+
+      const clientMap = {};
+      inRange.filter((s) => s.type === 'flat').forEach((s) => {
+        const raw = (s.label || s.title || 'Flat Gig');
+        const name = raw.split(/—|-|\(/)[0].trim() || raw;
+        if (!clientMap[name]) clientMap[name] = { name, count: 0, total: 0 };
+        clientMap[name].count++; clientMap[name].total += Number(s.amount) || 0;
+      });
+      const clients = Object.values(clientMap).sort((a, b) => b.total - a.total);
+      const clientEl = document.getElementById('clientBreakdownList');
+      if (!clients.length) {
+        clientEl.innerHTML = `<p style="font-size:12px;color:var(--text-dim);">No flat gigs recorded in this range.</p>`;
+      } else {
+        const maxC = Math.max(1, clients[0].total);
+        clientEl.innerHTML = clients.map((c) => `
+          <div style="display:flex;flex-direction:column;gap:4px;" class="tabular">
+            <div style="display:flex;justify-content:space-between;font-size:12.5px;">
+              <span style="color:#fff;">${esc(c.name)} <span style="color:var(--text-dim);font-size:11px;">(${c.count} ${c.count===1?'gig':'gigs'})</span></span>
+              <span style="font-weight:500;color:#dcefe9;">${fmtRM(c.total, 0)}</span>
+            </div>
+            <div style="height:5px;border-radius:999px;background:rgba(255,255,255,0.08);overflow:hidden;">
+              <div style="height:100%;width:${(c.total/maxC)*100}%;background:var(--sage-light);border-radius:999px;"></div>
+            </div>
+          </div>`).join('');
+      }
+
+      // 2x2 Records
+      const isShort = trendRange === '7D' || trendRange === '1M';
+      document.getElementById('recBestLabel').textContent = isShort ? 'Best bucket' : 'Best month';
+      const bestB = [...bStats].sort((a, b) => b.s.total - a.s.total)[0];
+      document.getElementById('recBestVal').textContent = fmtRM(bestB?.s.total || 0, 0);
+      document.getElementById('recBestSub').textContent = bestB && bestB.s.total > 0 ? `${bestB.full} · ${bestB.s.hrs}h` : '—';
+
+      const hourlyInRange = inRange.filter((s) => s.type === 'hourly').map((s) => ({ s, c: calcShift(s) }));
+      const biggest = [...hourlyInRange].sort((a, b) => b.c.earning - a.c.earning)[0];
+      document.getElementById('recBigVal').textContent = biggest ? fmtRM(biggest.c.earning, 0) : fmtRM(0, 0);
+      document.getElementById('recBigSub').textContent = biggest ? `${dispDate(biggest.s.date)} · ${biggest.c.payableHours}h` : '—';
+
+      document.getElementById('recAvgVal').textContent = fmtRM(sum.hCount ? sum.hourlyPay / sum.hCount : 0, 0);
+      document.getElementById('recAvgSub').textContent = `${sum.hCount ? (sum.hrs / sum.hCount).toFixed(1) : '0'}h average`;
+
+      document.getElementById('recEffVal').textContent = fmtRM(sum.effRate, 2);
+      document.getElementById('recEffSub').textContent = `vs ${fmtRM(state.settings.hourlyRate, 0)}/h · ${fmtDur(sum.cutMin)} cut`;
+
+      // Weekday Pattern
+      const wdLabels = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
+      const wdData = Array.from({ length: 7 }, () => ({ rm: 0, hrs: 0 }));
+      inRange.forEach((s) => {
+        const jsDay = parseISO(s.date).getDay();
+        const idx = jsDay === 0 ? 6 : jsDay - 1;
+        if (s.type === 'hourly') { const c = calcShift(s); wdData[idx].rm += c.earning; wdData[idx].hrs += c.payableHours; }
+        else wdData[idx].rm += Number(s.amount) || 0;
+      });
+      const wdMax = Math.max(1, ...wdData.map((d) => d[wdMode]));
+      document.getElementById('weekdayBars').innerHTML = wdData.map((d, i) => {
+        const val = d[wdMode];
+        const pct = (val / wdMax) * 100;
+        const isPeak = val > 0 && val === wdMax;
+        return `<div class="wd-col"><div class="wd-bar ${isPeak ? 'peak' : ''}" style="height:${Math.max(4, pct * 0.72)}%"></div><span style="font-size:10px;color:${isPeak ? '#fff' : 'var(--text-dim)'};">${wdLabels[i]}</span></div>`;
+      }).join('');
+
+      const hrsMax = Math.max(1, ...bStats.map((b) => b.s.hrs));
+      document.getElementById('hoursMiniBars').innerHTML = bStats.map((b) => {
+        const pct = (b.s.hrs / hrsMax) * 100;
+        return `<div class="wd-col"><div class="wd-bar" style="height:${Math.max(4, pct * 0.66)}%;background:rgba(120,174,158,0.55);"></div><span style="font-size:9px;color:var(--text-dim);" class="tabular">${b.s.hrs}h</span></div>`;
+      }).join('');
+
+      // Monthly Goal Ring & Pace Projection
+      const goalYM = activeMonth;
+      const gSum = summarize(state.shifts.filter((s) => s.date.startsWith(goalYM)));
+      const goal = Math.max(1, Number(state.settings.monthlyGoal) || 2000);
+      const pct = Math.min(100, (gSum.total / goal) * 100);
+      document.getElementById('goalEyebrow').textContent = `Monthly goal · ${monthLabel(goalYM, 'short')} ${goalYM.slice(0,4)}`;
+      document.getElementById('goalPctText').textContent = `${Math.round(pct)}%`;
+      document.getElementById('goalRingArc').style.strokeDashoffset = `${251.33 * (1 - pct / 100)}`;
+      document.getElementById('goalEarnedLine').textContent = fmtRM(gSum.total, 0);
+      document.getElementById('goalTargetLine').textContent = `of ${fmtRM(goal, 0)} goal · ${gSum.total >= goal ? 'Reached' : fmtRM(goal - gSum.total, 0) + ' left'}`;
+      const now = new Date();
+      const nowYM = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`;
+      const paceEl = document.getElementById('goalPaceLine');
+      if (goalYM === nowYM) {
+        const dim = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
+        const proj = (gSum.total / Math.max(1, now.getDate())) * dim;
+        paceEl.textContent = `Pace projection: ${fmtRM(proj, 0)} · Day ${now.getDate()} of ${dim}`;
+      } else {
+        paceEl.textContent = `${gSum.count} entries recorded in ${monthLabel(goalYM, 'short')}`;
+      }
+    }
+
+    /* ============================================================
+       RENDER: ARCHIVE & CUTS & RATE
+       ============================================================ */
+    function renderArchive() {
+      const months = allMonths().reverse();
+      document.getElementById('archiveAllCount').textContent = `${months.length} ${months.length === 1 ? 'month' : 'months'}`;
+      const themes = ['theme-steel', 'theme-slate', 'theme-sage'];
+      document.getElementById('archiveCards').innerHTML = months.map((ym, i) => {
+        const s = summarize(state.shifts.filter((x) => x.date.startsWith(ym)));
+        return `
+          <div class="glass-card ${themes[i % 3]} card-pad" data-jump-month="${ym}" style="cursor:pointer;">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+              <div>
+                <div class="card-eyebrow">${ym.slice(0,4)}</div>
+                <div class="serif" style="font-size:32px;line-height:1;color:#fff;margin-top:4px;">${monthLabel(ym).split(' ')[0]}</div>
+              </div>
+              <div class="serif tabular" style="font-size:30px;line-height:1;color:#fff;">${fmtRM(s.total, 0)}</div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:14px;" class="tabular">
+              <span class="pill-badge">${s.hrs}h payable</span>
+              <span class="pill-badge">${s.hCount} shifts</span>
+              ${s.fCount ? `<span class="pill-badge gig">${s.fCount} flat gigs</span>` : ''}
+              ${s.cutMin ? `<span class="pill-badge cut">${fmtDur(s.cutMin)} cut</span>` : ''}
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    function renderCuts() {
+      const all = summarize(state.shifts);
+      document.getElementById('cutsTotalRM').textContent = fmtRM(all.cutRM);
+      document.getElementById('cutsTotalMeta').textContent = `${fmtDur(all.cutMin)} trimmed · Effective ${fmtRM(all.effRate, 2)}/h vs ${fmtRM(state.settings.hourlyRate, 0)}/h`;
+      const affected = state.shifts
+        .filter((s) => s.type === 'hourly')
+        .map((s) => ({ s, c: calcShift(s) }))
+        .filter((x) => x.c.cutMinutes > 0)
+        .sort((a, b) => b.s.date.localeCompare(a.s.date));
+      document.getElementById('cutsAffectedCount').textContent = `${affected.length} ${affected.length === 1 ? 'shift' : 'shifts'}`;
+      document.getElementById('cutsList').innerHTML = affected.length
+        ? affected.map(({ s, c }) => `
+          <article class="shift-item is-cut" data-edit-id="${esc(s.id)}">
+            <div class="shift-top">
+              <span class="pill-badge cut">−${fmtDur(c.cutMinutes)}</span>
+              <span class="card-eyebrow tabular">${esc(dispDate(s.date))}</span>
+            </div>
+            <div class="shift-body">
+              <div>
+                <div class="shift-title tabular">${esc(s.clockIn)} – ${esc(s.clockOut)}</div>
+                <div class="shift-sub tabular">Rounded ${c.roundedInStr} → ${c.roundedOutStr} · ${c.payableHours}h payable</div>
+              </div>
+              <div class="shift-amt tabular" style="color:var(--cut-tint);">−${fmtRM(c.cutRM)}</div>
+            </div>
+          </article>`).join('')
+        : `<div class="glass-card card-pad" style="text-align:center;color:var(--text-muted);font-size:13px;">No shifts lost minutes to rounding.</div>`;
+      updateSim();
+    }
+
+    function updateSim() {
+      const c = calcShift({ clockIn: document.getElementById('simIn').value, clockOut: document.getElementById('simOut').value, rate: state.settings.hourlyRate });
+      document.getElementById('simOvernightBadge').classList.toggle('hidden', !c.overnight);
+      document.getElementById('simRoundedRange').textContent = `${c.roundedInStr} → ${c.roundedOutStr}`;
+      document.getElementById('simCutMeta').textContent = c.cutMinutes > 0 ? `Cut ${fmtDur(c.cutMinutes)} · −${fmtRM(c.cutRM)}` : 'No rounding cut';
+      document.getElementById('simPayVal').textContent = fmtRM(c.earning);
+      document.getElementById('simHrsVal').textContent = `${c.payableHours}h payable`;
+    }
+
+    function renderRate() {
+      document.getElementById('settingRateInput').value = state.settings.hourlyRate;
+      document.getElementById('settingGoalInput').value = state.settings.monthlyGoal;
+      document.getElementById('accountEmailText').textContent = currentUser ? currentUser.email : 'Not signed in (Local mode)';
+      document.getElementById('authActionBtn').textContent = currentUser ? 'Sign out' : 'Sign in';
+    }
+
+    function renderAll() {
+      updateEyeIcons();
+      renderShifts();
+      renderTrends();
+      renderArchive();
+      renderCuts();
+      renderRate();
+    }
+
+    /* ============================================================
+       NAVIGATION, SHEET & ACTIONS
+       ============================================================ */
+    function switchTab(tab) {
+      activeTab = tab;
+      document.querySelectorAll('.view').forEach((v) => v.classList.remove('active'));
+      document.getElementById(`view-${tab}`).classList.add('active');
+      document.querySelectorAll('.dock-tab').forEach((b) => b.classList.toggle('active', b.dataset.tab === tab));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function setFormType(t) {
+      formType = t;
+      const isH = t === 'hourly';
+      document.getElementById('segHourly').classList.toggle('active', isH);
+      document.getElementById('segFlat').classList.toggle('active', !isH);
+      document.getElementById('fHourlyWrap').classList.toggle('hidden', !isH);
+      document.getElementById('fFlatWrap').classList.toggle('hidden', isH);
+      document.getElementById('saveEntryBtn').textContent = editingId ? 'Update entry' : (isH ? 'Save Shift' : 'Save Gig');
+    }
+
+    function updateFormPreview() {
+      const c = calcShift({
+        clockIn: document.getElementById('fIn').value,
+        clockOut: document.getElementById('fOut').value,
+        rate: Number(document.getElementById('fRate').value) || 0
+      });
+      document.getElementById('prevOvernight').classList.toggle('hidden', !c.overnight);
+      const pill = document.getElementById('prevCutPill');
+      pill.textContent = c.cutMinutes > 0 ? `Cut ${fmtDur(c.cutMinutes)}` : 'No cut';
+      pill.className = `pill-badge ${c.cutMinutes > 0 ? 'cut' : ''}`;
+      document.getElementById('prevRange').textContent = `${c.roundedInStr} → ${c.roundedOutStr}`;
+      document.getElementById('prevCutSub').textContent = c.cutMinutes > 0 ? `−${fmtRM(c.cutRM)} trimmed` : 'Whole hours matched';
+      document.getElementById('prevPay').textContent = fmtRM(c.earning);
+      document.getElementById('prevHrs').textContent = `${c.payableHours}h payable`;
+    }
+
+    function openSheet(editId = null) {
+      editingId = editId;
+      document.getElementById('delInitBtn').classList.remove('hidden');
+      document.getElementById('delConfirmRow').classList.add('hidden');
+      if (editId) {
+        const s = state.shifts.find((x) => x.id === editId);
+        if (!s) return;
+        document.getElementById('sheetTitle').textContent = 'Edit entry';
+        document.getElementById('deleteWrap').classList.remove('hidden');
+        document.getElementById('fDate').value = s.date;
+        if (s.type === 'hourly') {
           setFormType('hourly');
-          document.getElementById('entryDate').value = activeMonth === DEFAULT_MONTH ? TODAY_DEFAULT : `${activeMonth}-01`;
-          document.getElementById('entryClockIn').value = prefillIn || '09:00';
-          document.getElementById('entryClockOut').value = prefillOut || '18:00';
-          document.getElementById('entryNote').value = '';
-          document.getElementById('gigTitle').value = '';
-          document.getElementById('gigAmount').value = '';
-          document.getElementById('gigNote').value = '';
+          document.getElementById('fIn').value = s.clockIn;
+          document.getElementById('fOut').value = s.clockOut;
+          document.getElementById('fRate').value = s.rate ?? state.settings.hourlyRate;
+          document.getElementById('fNote').value = s.note || '';
+        } else {
+          setFormType('flat');
+          document.getElementById('fLabel').value = s.label || s.title || '';
+          document.getElementById('fAmount').value = s.amount;
+          document.getElementById('fFlatNote').value = s.note || '';
         }
-
-        updateFormPreview();
-        document.getElementById('entrySheet').classList.add('open');
+      } else {
+        document.getElementById('sheetTitle').textContent = 'New entry';
+        document.getElementById('deleteWrap').classList.add('hidden');
+        setFormType('hourly');
+        document.getElementById('fDate').value = toISO(new Date());
+        document.getElementById('fIn').value = '09:00';
+        document.getElementById('fOut').value = '18:00';
+        document.getElementById('fRate').value = state.settings.hourlyRate;
+        document.getElementById('fNote').value = '';
+        document.getElementById('fLabel').value = '';
+        document.getElementById('fAmount').value = '';
+        document.getElementById('fFlatNote').value = '';
       }
+      updateFormPreview();
+      document.getElementById('entrySheet').classList.add('open');
+    }
 
-      function openRateSheet() {
-        document.getElementById('rateInput').value = state.hourlyRate.toFixed(2);
-        updateRatePreviews();
-        document.getElementById('resetInitBtn').classList.remove('hidden');
-        document.getElementById('resetConfirmRow').classList.add('hidden');
-        document.getElementById('rateSheet').classList.add('open');
+    function closeSheet() { document.getElementById('entrySheet').classList.remove('open'); }
+
+    function copyText(text, msg) {
+      if (navigator.clipboard?.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => fallbackCopy(text, msg));
+      } else fallbackCopy(text, msg);
+    }
+    function fallbackCopy(text, msg) {
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); showToast(msg); } catch (e) { showToast('Copy failed'); }
+      ta.remove();
+    }
+
+    function buildSummaryText(scope) {
+      const list = (scope === 'month' ? state.shifts.filter((s) => s.date.startsWith(activeMonth)) : [...state.shifts])
+        .sort((a, b) => a.date.localeCompare(b.date));
+      const sum = summarize(list);
+      const title = scope === 'month' ? `ShiftPay — ${monthLabel(activeMonth)}` : 'ShiftPay — All Time';
+      const lines = [title, `Total: ${fmtRMAlways(sum.total)} (${sum.hrs}h · ${sum.hCount} shifts${sum.fCount ? ` · ${sum.fCount} flat gigs` : ''})`, ''];
+      list.forEach((s) => {
+        if (s.type === 'hourly') { const c = calcShift(s); lines.push(`• ${s.date} ${s.clockIn}–${s.clockOut} (${c.payableHours}h) = ${fmtRMAlways(c.earning)}${c.cutMinutes ? ` [${fmtDur(c.cutMinutes)} cut]` : ''}`); }
+        else lines.push(`• ${s.date} ${s.label || s.title} = ${fmtRMAlways(Number(s.amount) || 0)}`);
+      });
+      if (sum.cutMin > 0) lines.push('', `Rounding loss: ${fmtDur(sum.cutMin)} (${fmtRMAlways(sum.cutRM)})`);
+      return lines.join('\n');
+    }
+
+    function exportCSV() {
+      const header = 'Date,Type,Label/Note,Clock In,Clock Out,Overnight,Rounded In,Rounded Out,Payable Hours,Cut Minutes,Rate (RM),Amount (RM)';
+      const escCsv = (v) => { const s = String(v ?? ''); return /[",\n]/.test(s) ? `"${s.replace(/"/g,'""')}"` : s; };
+      const rows = [...state.shifts].sort((a, b) => a.date.localeCompare(b.date)).map((s) => {
+        if (s.type === 'hourly') {
+          const c = calcShift(s);
+          return [s.date, 'Hourly', s.note || '', s.clockIn, s.clockOut, c.overnight ? 'Yes' : 'No', c.roundedInStr, c.roundedOutStr, c.payableHours, c.cutMinutes, c.rate.toFixed(2), c.earning.toFixed(2)].map(escCsv).join(',');
+        }
+        return [s.date, 'Flat Gig', s.label || s.title || '', '', '', 'No', '', '', '', '0', '', (Number(s.amount)||0).toFixed(2)].map(escCsv).join(',');
+      });
+      const blob = new Blob(['\uFEFF' + [header, ...rows].join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'ShiftPay_Export.csv'; a.click(); URL.revokeObjectURL(a.href);
+      showToast('CSV exported');
+    }
+
+    /* ============================================================
+       EVENT WIRING
+       ============================================================ */
+    document.querySelectorAll('.dock-tab').forEach((b) => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+    document.getElementById('fabAddBtn').addEventListener('click', () => openSheet());
+    document.getElementById('closeSheetBtn').addEventListener('click', closeSheet);
+    document.getElementById('entrySheet').addEventListener('click', (e) => { if (e.target.id === 'entrySheet') closeSheet(); });
+    document.getElementById('segHourly').addEventListener('click', () => setFormType('hourly'));
+    document.getElementById('segFlat').addEventListener('click', () => setFormType('flat'));
+    ['fIn', 'fOut', 'fRate'].forEach((id) => document.getElementById(id).addEventListener('input', updateFormPreview));
+    ['simIn', 'simOut'].forEach((id) => document.getElementById(id).addEventListener('input', updateSim));
+
+    document.querySelectorAll('[data-toggle-privacy]').forEach((b) => b.addEventListener('click', () => {
+      state.settings.privacyHidden = !state.settings.privacyHidden;
+      renderAll(); persistState();
+    }));
+    document.getElementById('togglePrivacySwitch').addEventListener('change', (e) => {
+      state.settings.privacyHidden = e.target.checked; renderAll(); persistState();
+    });
+    document.getElementById('toggleStartHiddenSwitch').addEventListener('change', (e) => {
+      state.settings.startHidden = e.target.checked; persistState(); showToast('Preference saved');
+    });
+
+    document.getElementById('monthPills').addEventListener('click', (e) => {
+      const p = e.target.closest('[data-month]'); if (p) { activeMonth = p.dataset.month; renderAll(); }
+    });
+    document.getElementById('prevMonthBtn').addEventListener('click', () => {
+      const ms = allMonths(), i = ms.indexOf(activeMonth); if (i > 0) { activeMonth = ms[i - 1]; renderAll(); }
+    });
+    document.getElementById('nextMonthBtn').addEventListener('click', () => {
+      const ms = allMonths(), i = ms.indexOf(activeMonth); if (i < ms.length - 1) { activeMonth = ms[i + 1]; renderAll(); }
+    });
+    document.getElementById('sortShiftsBtn').addEventListener('click', () => { sortDesc = !sortDesc; renderShifts(); });
+
+    document.getElementById('shiftsList').addEventListener('click', (e) => { const c = e.target.closest('[data-edit-id]'); if (c) openSheet(c.dataset.editId); });
+    document.getElementById('cutsList').addEventListener('click', (e) => { const c = e.target.closest('[data-edit-id]'); if (c) openSheet(c.dataset.editId); });
+    document.getElementById('archiveCards').addEventListener('click', (e) => { const c = e.target.closest('[data-jump-month]'); if (c) { activeMonth = c.dataset.jumpMonth; renderAll(); switchTab('shifts'); } });
+
+    document.getElementById('trendRangePills').addEventListener('click', (e) => {
+      const p = e.target.closest('[data-range]');
+      if (p) { trendRange = p.dataset.range; trendAnchorDate = null; selectedBucketIdx = null; renderTrends(); }
+    });
+    document.getElementById('jumpLatest7Btn').addEventListener('click', () => {
+      const dates = state.shifts.map((s) => s.date).sort();
+      if (dates.length) { trendAnchorDate = dates[dates.length - 1]; selectedBucketIdx = null; renderTrends(); }
+    });
+    document.getElementById('trendChartStage').addEventListener('click', (e) => {
+      const col = e.target.closest('[data-bucket-idx]'); if (col) { selectedBucketIdx = Number(col.dataset.bucketIdx); renderTrends(); }
+    });
+    document.querySelectorAll('[data-wd-mode]').forEach((b) => b.addEventListener('click', () => {
+      wdMode = b.dataset.wdMode;
+      document.querySelectorAll('[data-wd-mode]').forEach((x) => x.classList.toggle('active', x.dataset.wdMode === wdMode));
+      renderTrends();
+    }));
+    document.getElementById('editGoalQuickBtn').addEventListener('click', () => switchTab('rate'));
+
+    document.getElementById('entryForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const date = document.getElementById('fDate').value;
+      if (!date) return;
+      let entry;
+      if (formType === 'hourly') {
+        entry = { id: editingId || `sh-${Date.now()}`, type: 'hourly', date, clockIn: document.getElementById('fIn').value, clockOut: document.getElementById('fOut').value, rate: Number(document.getElementById('fRate').value) || 0, note: document.getElementById('fNote').value.trim() };
+      } else {
+        const label = document.getElementById('fLabel').value.trim();
+        const amount = parseFloat(document.getElementById('fAmount').value);
+        if (!label || !Number.isFinite(amount) || amount < 0) return showToast('Enter label and amount');
+        entry = { id: editingId || `gg-${Date.now()}`, type: 'flat', date, label, amount, note: document.getElementById('fFlatNote').value.trim() };
       }
+      if (editingId) { const i = state.shifts.findIndex((x) => x.id === editingId); if (i > -1) state.shifts[i] = entry; showToast('Entry updated'); }
+      else { state.shifts.push(entry); showToast('Entry saved'); }
+      activeMonth = date.slice(0, 7);
+      closeSheet(); renderAll(); persistState();
+    });
 
-      function updateRatePreviews() {
-        const r = Math.max(0, parseFloat(document.getElementById('rateInput').value) || 0);
-        document.getElementById('ratePrev1').textContent = formatRM(r * 1, 0);
-        document.getElementById('ratePrev9').textContent = formatRM(r * 9, 0);
-        document.getElementById('ratePrev12').textContent = formatRM(r * 12, 0);
+    document.getElementById('delInitBtn').addEventListener('click', () => { document.getElementById('delInitBtn').classList.add('hidden'); document.getElementById('delConfirmRow').classList.remove('hidden'); });
+    document.getElementById('delCancelBtn').addEventListener('click', () => { document.getElementById('delConfirmRow').classList.add('hidden'); document.getElementById('delInitBtn').classList.remove('hidden'); });
+    document.getElementById('delConfirmBtn').addEventListener('click', () => {
+      state.shifts = state.shifts.filter((x) => x.id !== editingId);
+      closeSheet(); renderAll(); persistState(); showToast('Entry deleted');
+    });
+
+    document.getElementById('saveRateNewBtn').addEventListener('click', () => {
+      const r = parseFloat(document.getElementById('settingRateInput').value);
+      if (Number.isFinite(r) && r >= 0) { state.settings.hourlyRate = r; renderAll(); persistState(); showToast(`Default rate RM ${r}/h`); }
+    });
+    document.getElementById('applyRateAllBtn').addEventListener('click', () => {
+      const r = parseFloat(document.getElementById('settingRateInput').value);
+      if (Number.isFinite(r) && r >= 0) {
+        state.settings.hourlyRate = r;
+        state.shifts.forEach((s) => { if (s.type === 'hourly') s.rate = r; });
+        renderAll(); persistState(); showToast(`Applied RM ${r}/h to all`);
       }
+    });
+    document.getElementById('saveGoalBtn').addEventListener('click', () => {
+      const g = parseFloat(document.getElementById('settingGoalInput').value);
+      if (Number.isFinite(g) && g >= 0) { state.settings.monthlyGoal = g; renderAll(); persistState(); showToast('Goal saved'); }
+    });
 
-      function closeSheets() {
-        document.querySelectorAll('.sheet-overlay').forEach((s) => s.classList.remove('open'));
+    document.getElementById('copyMonthBtn').addEventListener('click', () => copyText(buildSummaryText('month'), 'Month summary copied'));
+    document.getElementById('copyAllBtn').addEventListener('click', () => copyText(buildSummaryText('all'), 'All-time summary copied'));
+    document.getElementById('exportCsvBtn').addEventListener('click', exportCSV);
+    document.getElementById('exportJsonBtn').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'ShiftPay_Backup.json'; a.click(); URL.revokeObjectURL(a.href);
+      showToast('JSON backup exported');
+    });
+    document.getElementById('importJsonInput').addEventListener('change', (e) => {
+      const file = e.target.files?.[0]; if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result));
+          if (Array.isArray(parsed.shifts)) {
+            state.shifts = parsed.shifts;
+            if (parsed.settings) state.settings = { ...state.settings, ...parsed.settings };
+            renderAll(); persistState(); showToast('Backup restored');
+          } else showToast('Invalid backup file');
+        } catch (err) { showToast('Invalid JSON file'); }
+      };
+      reader.readAsText(file); e.target.value = '';
+    });
+
+    document.getElementById('resetSeedInitBtn').addEventListener('click', () => { document.getElementById('resetSeedInitBtn').classList.add('hidden'); document.getElementById('resetSeedConfirmRow').classList.remove('hidden'); });
+    document.getElementById('resetSeedCancelBtn').addEventListener('click', () => { document.getElementById('resetSeedConfirmRow').classList.add('hidden'); document.getElementById('resetSeedInitBtn').classList.remove('hidden'); });
+    document.getElementById('resetSeedConfirmBtn').addEventListener('click', () => {
+      state.shifts = structuredClone(INITIAL_SHIFTS);
+      state.settings.hourlyRate = 15;
+      activeMonth = '2026-12';
+      document.getElementById('resetSeedConfirmRow').classList.add('hidden');
+      document.getElementById('resetSeedInitBtn').classList.remove('hidden');
+      renderAll(); persistState(); showToast('Oct–Dec seed restored');
+    });
+
+    document.getElementById('syncStatusPill').addEventListener('click', () => {
+      if (currentUser) persistState();
+      else document.getElementById('authScreen').classList.remove('hidden');
+    });
+    document.getElementById('syncNowBtn').addEventListener('click', () => {
+      if (currentUser) persistState();
+      else showToast('Sign in to sync');
+    });
+    document.getElementById('authActionBtn').addEventListener('click', async () => {
+      if (currentUser && fb) {
+        if (unsubDoc) { unsubDoc(); unsubDoc = null; }
+        await fb.signOut(fb.auth);
+        currentUser = null;
+        setSyncUI('local', 'Local mode');
+        document.getElementById('authScreen').classList.remove('hidden');
+      } else {
+        document.getElementById('authScreen').classList.remove('hidden');
       }
+    });
+    document.getElementById('continueLocalBtn').addEventListener('click', () => {
+      localPreviewMode = true;
+      document.getElementById('authScreen').classList.add('hidden');
+      setSyncUI('local', 'Local mode');
+    });
 
-      /* ============================================================
-         EVENT BINDINGS
-         ============================================================ */
-      document.querySelectorAll('.dock-btn[data-view]').forEach((btn) => {
-        btn.addEventListener('click', () => switchView(btn.dataset.view));
-      });
-      document.getElementById('dockRateBtn').addEventListener('click', openRateSheet);
-      document.getElementById('headerRateBtn').addEventListener('click', openRateSheet);
-      document.getElementById('fabAddBtn').addEventListener('click', () => openEntrySheet());
+    document.getElementById('authForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const errEl = document.getElementById('authError');
+      errEl.classList.add('hidden');
+      if (!fb) {
+        errEl.textContent = 'Cloud SDK unavailable. Continue locally to use offline.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      const btn = document.getElementById('authSubmitBtn');
+      btn.textContent = 'Signing in…'; btn.disabled = true;
+      try {
+        await fb.signInWithEmailAndPassword(fb.auth, document.getElementById('authEmail').value.trim(), document.getElementById('authPassword').value);
+        document.getElementById('authScreen').classList.add('hidden');
+      } catch (err) {
+        const code = err?.code || '';
+        errEl.textContent = code.includes('unauthorized-domain')
+          ? 'This domain is not authorized in Firebase Auth settings.'
+          : code.includes('invalid-credential') || code.includes('wrong-password') || code.includes('user-not-found')
+            ? 'Invalid email or password.'
+            : code.includes('network')
+              ? 'Network error. Check your connection.'
+              : 'Sign-in failed. Please try again.';
+        errEl.classList.remove('hidden');
+      } finally {
+        btn.textContent = 'Sign In'; btn.disabled = false;
+      }
+    });
 
-      document.querySelectorAll('[data-close-sheet]').forEach((btn) => btn.addEventListener('click', closeSheets));
-      document.querySelectorAll('.sheet-overlay').forEach((ov) => {
-        ov.addEventListener('click', (e) => { if (e.target === ov) closeSheets(); });
-      });
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') closeSheets();
-      });
+    /* ============================================================
+       FIREBASE v11 MODULAR INITIALIZATION (NO ANALYTICS)
+       ============================================================ */
+    async function initFirebase() {
+      try {
+        const [{ initializeApp }, authMod, fsMod] = await Promise.all([
+          import('https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js'),
+          import('https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js'),
+          import('https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js')
+        ]);
+        const app = initializeApp(firebaseConfig);
+        const auth = authMod.getAuth(app);
+        const db = fsMod.getFirestore(app);
+        await authMod.setPersistence(auth, authMod.browserLocalPersistence);
 
-      document.getElementById('monthPills').addEventListener('click', (e) => {
-        const btn = e.target.closest('[data-month]');
-        if (!btn) return;
-        activeMonth = btn.dataset.month;
-        renderAll();
-      });
-      document.getElementById('monthPickerInput').addEventListener('change', (e) => {
-        if (!e.target.value) return;
-        activeMonth = e.target.value;
-        renderAll();
-      });
+        fb = {
+          auth, db,
+          doc: fsMod.doc, setDoc: fsMod.setDoc, onSnapshot: fsMod.onSnapshot, serverTimestamp: fsMod.serverTimestamp,
+          signInWithEmailAndPassword: authMod.signInWithEmailAndPassword, signOut: authMod.signOut
+        };
 
-      document.getElementById('filterChips').addEventListener('click', (e) => {
-        const btn = e.target.closest('[data-filter]');
-        if (!btn) return;
-        filterType = btn.dataset.filter;
-        renderShiftsView();
-      });
-      document.getElementById('sortToggleBtn').addEventListener('click', () => {
-        sortOrder = sortOrder === 'desc' ? 'asc' : 'desc';
-        renderShiftsView();
-      });
-
-      // Delegated Edit Clicks & Archive Story Jump
-      document.getElementById('shiftList').addEventListener('click', (e) => {
-        const card = e.target.closest('[data-edit-id]');
-        if (card) openEntrySheet({ editId: card.dataset.editId });
-      });
-      document.getElementById('affectedList').addEventListener('click', (e) => {
-        const card = e.target.closest('[data-edit-id]');
-        if (card) openEntrySheet({ editId: card.dataset.editId });
-      });
-      document.getElementById('storyCarousel').addEventListener('click', (e) => {
-        const card = e.target.closest('[data-jump-month]');
-        if (!card) return;
-        activeMonth = card.dataset.jumpMonth;
-        renderAll();
-        switchView('shifts');
-      });
-
-      // Actions
-      document.getElementById('copySummaryBtn').addEventListener('click', copyMonthSummary);
-      document.getElementById('sheetCopyBtn').addEventListener('click', () => { copyMonthSummary(); closeSheets(); });
-      document.getElementById('archiveExportBtn').addEventListener('click', exportCSV);
-      document.getElementById('sheetExportBtn').addEventListener('click', () => { exportCSV(); closeSheets(); });
-
-      // Simulator
-      ['simIn', 'simOut'].forEach((id) => {
-        document.getElementById(id).addEventListener('input', updateSimulator);
-      });
-      document.getElementById('simLogBtn').addEventListener('click', () => {
-        openEntrySheet({
-          prefillIn: document.getElementById('simIn').value,
-          prefillOut: document.getElementById('simOut').value,
+        authMod.onAuthStateChanged(auth, (user) => {
+          currentUser = user;
+          if (user) {
+            document.getElementById('authScreen').classList.add('hidden');
+            setSyncUI('saving', 'Syncing…');
+            if (unsubDoc) unsubDoc();
+            const ref = fb.doc(fb.db, 'users', user.uid);
+            unsubDoc = fb.onSnapshot(ref, (snap) => {
+              if (!snap.exists()) {
+                persistState();
+              } else {
+                const data = snap.data();
+                if (Array.isArray(data.shifts)) state.shifts = data.shifts;
+                if (data.settings) {
+                  const keepHidden = state.settings.startHidden ? true : !!data.settings.privacyHidden;
+                  state.settings = { ...state.settings, ...data.settings, privacyHidden: keepHidden };
+                }
+                saveLocalCache();
+                lastSyncedAt = new Date().toLocaleTimeString('en-MY', { hour: '2-digit', minute: '2-digit' });
+                setSyncUI('synced', 'Synced');
+                renderAll();
+              }
+            }, () => {
+              setSyncUI('offline', navigator.onLine ? 'Retry sync' : 'Offline');
+            });
+          } else {
+            if (!localPreviewMode) document.getElementById('authScreen').classList.remove('hidden');
+            setSyncUI('local', 'Local mode');
+          }
+          renderRate();
         });
-      });
+      } catch (e) {
+        setSyncUI('local', 'Local mode');
+      }
+    }
 
-      // Entry Sheet Form
-      document.getElementById('segHourly').addEventListener('click', () => setFormType('hourly'));
-      document.getElementById('segFlat').addEventListener('click', () => setFormType('flat'));
-      ['entryClockIn', 'entryClockOut'].forEach((id) => {
-        document.getElementById(id).addEventListener('input', updateFormPreview);
-      });
-
-      document.getElementById('entryForm').addEventListener('submit', (e) => {
-        e.preventDefault();
-        const date = document.getElementById('entryDate').value;
-        if (!date) return;
-
-        let newEntry;
-        if (formType === 'hourly') {
-          const clockIn = document.getElementById('entryClockIn').value;
-          const clockOut = document.getElementById('entryClockOut').value;
-          if (!clockIn || !clockOut) {
-            showToast('Enter clock-in and clock-out');
-            return;
-          }
-          newEntry = {
-            id: editingId || `sh-${Date.now()}`,
-            type: 'hourly',
-            date,
-            clockIn,
-            clockOut,
-            note: document.getElementById('entryNote').value.trim(),
-          };
-        } else {
-          const title = document.getElementById('gigTitle').value.trim();
-          const amount = parseFloat(document.getElementById('gigAmount').value);
-          if (!title || isNaN(amount) || amount < 0) {
-            showToast('Enter gig title and amount');
-            return;
-          }
-          newEntry = {
-            id: editingId || `gg-${Date.now()}`,
-            type: 'flat',
-            date,
-            title,
-            amount,
-            note: document.getElementById('gigNote').value.trim(),
-          };
-        }
-
-        if (editingId) {
-          const idx = state.entries.findIndex((x) => x.id === editingId);
-          if (idx > -1) state.entries[idx] = newEntry;
-          showToast('Entry updated');
-        } else {
-          state.entries.push(newEntry);
-          showToast(formType === 'hourly' ? 'Shift saved' : 'Flat gig saved');
-        }
-
-        activeMonth = date.slice(0, 7);
-        saveState();
-        renderAll();
-        closeSheets();
-      });
-
-      // Two-step inline delete
-      document.getElementById('deleteInitBtn').addEventListener('click', () => {
-        document.getElementById('deleteInitBtn').classList.add('hidden');
-        document.getElementById('deleteConfirmRow').classList.remove('hidden');
-      });
-      document.getElementById('deleteCancelBtn').addEventListener('click', () => {
-        document.getElementById('deleteConfirmRow').classList.add('hidden');
-        document.getElementById('deleteInitBtn').classList.remove('hidden');
-      });
-      document.getElementById('deleteConfirmBtn').addEventListener('click', () => {
-        if (!editingId) return;
-        state.entries = state.entries.filter((x) => x.id !== editingId);
-        saveState();
-        renderAll();
-        closeSheets();
-        showToast('Entry deleted');
-      });
-
-      // Rate Sheet Live Update
-      document.getElementById('rateInput').addEventListener('input', () => {
-        const val = parseFloat(document.getElementById('rateInput').value);
-        state.hourlyRate = !isNaN(val) && val >= 0 ? val : 0;
-        saveState();
-        updateRatePreviews();
-        renderAll();
-      });
-
-      // Two-step inline reset sample data
-      document.getElementById('resetInitBtn').addEventListener('click', () => {
-        document.getElementById('resetInitBtn').classList.add('hidden');
-        document.getElementById('resetConfirmRow').classList.remove('hidden');
-      });
-      document.getElementById('resetCancelBtn').addEventListener('click', () => {
-        document.getElementById('resetConfirmRow').classList.add('hidden');
-        document.getElementById('resetInitBtn').classList.remove('hidden');
-      });
-      document.getElementById('resetConfirmBtn').addEventListener('click', () => {
-        state.entries = getSeedEntries();
-        state.hourlyRate = DEFAULT_RATE;
-        activeMonth = DEFAULT_MONTH;
-        filterType = 'all';
-        saveState();
-        renderAll();
-        closeSheets();
-        showToast('Sample data restored');
-      });
-
-      /* ============================================================
-         BOOT
-         ============================================================ */
-      loadState();
-      renderAll();
-    })();
+    // Boot
+    loadLocalCache();
+    renderAll();
+    initFirebase();
   </script>
 </body>
 </html>
